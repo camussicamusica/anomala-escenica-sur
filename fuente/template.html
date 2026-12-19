@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Anómala Escénica Sur</title>
+<title>Anómala Escénica Sur (borrador)</title>
 <meta name="description" content="Compañía independiente de teatro-danza y diversidad. Trabajamos junto a personas históricamente denominadas “discapacitadas”, que entendemos como multicapacitadas.">
 <style>
 @font-face{font-family:Plex;font-weight:700;src:url({{IBMPlexMono-700.woff2}}) format("woff2")}
@@ -28,6 +28,9 @@ h1,h2,h3{font-family:Plex,monospace;color:var(--tinta);line-height:1.1;text-wrap
 .barra .ancho{height:var(--alto);display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
 .marca{display:flex;align-items:center;gap:.7rem;min-height:44px;text-decoration:none;color:var(--tinta);line-height:1.1}
 .marca img{height:34px;width:auto}
+.aviso,.sello{display:none}
+.borrador .aviso{display:block;background:var(--tinta);color:var(--claro);text-align:center;padding:.6rem 1.1rem;font-size:1rem;line-height:1.4}
+.borrador .sello{display:block;margin-right:auto;font:700 .95rem/1 Plex,monospace;color:var(--tinta);border:2px dashed var(--tinta);padding:.4em .6em;rotate:-3deg}
 #menu ul{display:flex;gap:.4rem;list-style:none;padding:0}
 #menu a{display:flex;align-items:center;min-height:44px;padding:0 .85rem;text-decoration:none}
 #menu a:hover{text-decoration:underline;text-decoration-thickness:2px}
@@ -48,14 +51,24 @@ h1,h2,h3{font-family:Plex,monospace;color:var(--tinta);line-height:1.1;text-wrap
 .foto img,.foto canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
 /* portada */
-.portada{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(calc(100svh - var(--alto)),820px)}
+.portada{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(calc(100svh - var(--alto) - 44px),800px)}
 .dice{background:var(--papel);padding:clamp(2rem,4vw,3.5rem) clamp(1.5rem,4vw,3.5rem) clamp(2rem,4vw,3.5rem) max(1.5rem,calc((100vw - 1180px)/2));display:flex;flex-direction:column;justify-content:center}
-.portada h1{font-size:clamp(2.1rem,4.6vw,4.1rem);display:flex;flex-direction:column;align-items:flex-start;position:relative;z-index:3;margin-bottom:2rem}
-.portada h1 .t1{width:min(350px,84%);padding:.4em .45em}
-.portada h1 .t2{margin:-.12em 0 0 18%}
-.portada h1 .t3{margin:-.16em 0 0 7%;font-family:DM,sans-serif;font-weight:400}
+.portada h1{--h:clamp(240px,41svh,400px);font-size:calc(var(--h)*.132);position:relative;z-index:3;height:var(--h);width:min(100%,560px);margin-bottom:1.6rem}
+.portada h1 .cartel{position:absolute;animation:none}
+/* cada cubo y el mapa tienen su recorrido; los cuatro duran 18 s y se van haciendo lugar */
+.portada h1 .t1{left:0;top:3%;width:calc(var(--h)*.8);padding:.36em .42em;z-index:1;animation:c1 18s ease-in-out infinite}
+.portada h1 .t2{left:15%;top:36%;z-index:3;animation:c2 18s ease-in-out infinite}
+.portada h1 .t3{left:2%;top:66%;z-index:3;font-family:DM,sans-serif;font-weight:400;animation:c3 18s ease-in-out infinite}
+.sur{position:absolute;right:0;top:-5%;height:106%;z-index:2;animation:viaje 18s ease-in-out infinite}
+.mapa{display:block;height:100%;width:auto;overflow:visible;fill:var(--tinta);stroke:var(--papel);stroke-width:1.6;stroke-linejoin:round;transform-origin:50% 100%;animation:aparece 1.9s cubic-bezier(.2,.9,.25,1) both}
+@keyframes aparece{from{opacity:0;transform:translateY(45%) rotate(172deg) scale(.35)}45%{opacity:1}to{opacity:1;transform:none}}
+@keyframes viaje{0%,100%{transform:none}22%{transform:translate(-15%,3%) rotate(-5deg)}45%{transform:translate(-30%,-2%) rotate(3deg)}62%{transform:translate(-18%,4%) rotate(6deg)}82%{transform:translate(2%,-3%) rotate(-3deg)}}
+@keyframes c1{0%,100%{transform:none}22%{transform:translate(-2%,-4%) rotate(-2deg)}45%{transform:translate(-4%,-9%) rotate(2deg)}62%{transform:translate(1%,-3%) rotate(3deg)}82%{transform:translate(5%,4%) rotate(1deg)}}
+@keyframes c2{0%,100%{transform:none}22%{transform:translate(9%,12%) rotate(2deg)}45%{transform:translate(34%,22%) rotate(5deg)}62%{transform:translate(22%,-6%) rotate(1deg)}82%{transform:translate(-12%,-10%) rotate(-2deg)}}
+@keyframes c3{0%,100%{transform:none}22%{transform:translate(18%,-8%) rotate(-4deg)}45%{transform:translate(4%,6%) rotate(-7deg)}62%{transform:translate(60%,10%) rotate(-2deg)}82%{transform:translate(95%,2%) rotate(4deg)}}
+.quieto .sur,.quieto .mapa,.quieto .anima *{animation-play-state:paused!important}
 .que-es{font-size:clamp(1.5rem,2.3vw,2.05rem);line-height:1.2;color:var(--tinta);max-width:19ch}
-.con-quien{margin:1rem 0 1.8rem;max-width:44ch}
+.con-quien{margin:.8rem 0 1.4rem;max-width:44ch}
 .acciones{display:flex;flex-wrap:wrap;gap:.8rem}
 .ve{position:relative;display:grid;place-items:center;padding:clamp(1.5rem,3vw,2.5rem)}
 .ve .foto{width:min(100%,500px);height:100%;min-height:420px;border:3px solid #000}
@@ -73,7 +86,7 @@ h1,h2,h3{font-family:Plex,monospace;color:var(--tinta);line-height:1.1;text-wrap
 .lab{display:grid;grid-template-columns:4fr 7fr;gap:clamp(2rem,5vw,4.5rem);align-items:center;margin-top:clamp(3rem,6vw,5rem)}
 .lab .foto{aspect-ratio:3/4}
 .lab h3{font-size:clamp(1.4rem,2.4vw,1.9rem);margin-bottom:1rem}
-.cara{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.25em;margin-left:.35em}
+.cara{display:inline-block;width:1.5em;height:1.5em;vertical-align:-.45em;margin-left:.4em;overflow:visible}
 
 /* grilla */
 .grilla{list-style:none;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.4rem;margin-top:2rem}
@@ -126,7 +139,23 @@ h1,h2,h3{font-family:Plex,monospace;color:var(--tinta);line-height:1.1;text-wrap
 
 /* como */
 .etapas{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,4vw,3.5rem);list-style:none;padding:0;margin:2.6rem 0 0}
-.etapas img{height:112px;width:auto;margin-bottom:1.1rem}
+.etapas svg{display:block;height:132px;width:auto;max-width:100%;margin-bottom:1.1rem;overflow:visible;fill:var(--papel);stroke:#17131f;stroke-width:12;stroke-linejoin:round;stroke-linecap:round}
+.etapas .n{fill:#17131f;stroke:none}.etapas .juntes{stroke-width:8}.etapas .juntes rect{stroke-width:9}.etapas .reloj{stroke-width:14}
+.anima g,.anima path,.anima circle{transform-box:fill-box;transform-origin:center}
+.pest{animation:pest 5s infinite}@keyframes pest{0%,91%,100%{transform:none}95%{transform:scaleY(.1)}}
+.cabeza{animation:cabeza 7s ease-in-out infinite}@keyframes cabeza{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(10deg)}}
+.mira{animation:mira 7s ease-in-out infinite}@keyframes mira{0%,20%,100%{transform:none}35%,55%{transform:translate(34px,-10px)}70%,88%{transform:translate(-30px,8px)}}
+.risa{animation:risa 3.5s ease-in-out infinite}@keyframes risa{0%,100%{transform:none}50%{transform:scale(1.1,1.22)}}
+.boca{animation:boca 2.6s ease-in-out infinite}@keyframes boca{0%,100%{transform:none}50%{transform:scale(1.15,.6)}}
+/* investigacion: se sueltan, prueban otro lugar y vuelven a encontrarse */
+.f-tri{animation:ftri 8s ease-in-out infinite}@keyframes ftri{0%,100%{transform:none}30%{transform:translate(-10px,14px) rotate(-22deg)}65%{transform:translate(8px,-8px) rotate(14deg)}}
+.f-cir{animation:fcir 8s ease-in-out infinite}@keyframes fcir{0%,100%{transform:none}35%{transform:translate(-34px,8px) rotate(-26deg)}70%{transform:translate(40px,4px) rotate(20deg)}}
+.f-cua{animation:fcua 8s ease-in-out infinite}@keyframes fcua{0%,100%{transform:none}30%{transform:translate(14px,-22px) rotate(16deg)}70%{transform:translate(4px,24px) rotate(-20deg)}}
+/* exposicion: saltan de a uno y despues todos juntos */
+.j1{animation:j1 4.8s infinite}.j2{animation:j2 4.8s infinite}.j3{animation:j3 4.8s infinite}
+@keyframes j1{0%,16%,58%,78%,100%{transform:none}8%{transform:translateY(-16px) rotate(-9deg)}68%{transform:translateY(-15px)}}
+@keyframes j2{0%,14%,30%,58%,78%,100%{transform:none}22%{transform:translateY(-16px) rotate(9deg)}68%{transform:translateY(-15px)}}
+@keyframes j3{0%,28%,44%,58%,78%,100%{transform:none}36%{transform:translateY(-16px) rotate(-9deg)}68%{transform:translateY(-15px)}}
 .etapas h3{font-size:1.35rem;margin-bottom:.5rem}
 .fluxus{display:grid;grid-template-columns:5fr 7fr;gap:clamp(2rem,5vw,4.5rem);margin-top:clamp(3rem,7vw,6rem);padding-top:clamp(2.5rem,5vw,4rem);border-top:2px solid var(--linea)}
 .fluxus h3{font-size:clamp(1.4rem,2.5vw,2rem);line-height:1.25}
@@ -152,13 +181,13 @@ footer .pausa{display:block;margin:1.6rem auto 0}
   #menu.abierto{display:block}
   #menu ul{flex-direction:column;gap:0;padding:.4rem 0}
   #menu a{min-height:54px;padding:0 1.1rem;font-size:1.15rem}
-  .marca img{height:26px}.marca span{font-size:.95rem}
+  .marca img{height:26px}.marca span{font-size:.95rem}.borrador .marca span,.borrador .aviso span{display:none}.borrador .sello{font-size:.85rem}.borrador .aviso{padding:.4rem 1rem}.borrador .barra .ancho{gap:.7rem}
   .portada{grid-template-columns:minmax(0,1fr);min-height:0}
   .dice{display:contents}
-  .portada h1{order:1;font-size:1.75rem;flex-direction:row;flex-wrap:wrap;margin:0;padding:1.1rem 1.1rem 0;background:var(--papel);z-index:3}
-  .portada h1 .t1{width:52%}.portada h1 .t2{margin:.35em 0 0 -.3em}.portada h1 .t3{margin:-.3em 0 -.9em 8%}
-  .ve{order:2;padding:0 1.1rem;background:linear-gradient(var(--papel) 30%,transparent 30%)}
-  .ve .foto{width:100%;min-height:0;height:34svh}
+  .portada h1{order:1;--h:min(26svh,215px);width:calc(100% - 2.2rem);margin:1rem 1.1rem .6rem;z-index:3}
+  .portada{background:var(--papel)}
+  .ve{order:2;padding:0 1.1rem;}
+  .ve .foto{width:100%;min-height:0;height:26svh}
   .ve .pausa{right:1.5rem;bottom:.5rem}
   .resto{order:3;background:var(--papel);padding:1.1rem 1.1rem 2rem}
   .que-es{font-size:1.4rem;max-width:none}.con-quien{margin:.5rem 0 1rem;line-height:1.45}
@@ -181,12 +210,13 @@ footer .pausa{display:block;margin:1.6rem auto 0}
 </style>
 </head>
 <body>
+<p class="aviso"><strong>Borrador.</strong> Estamos armando esta página<span>: los textos pueden cambiar y faltan algunos datos</span>.</p>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <canvas id="fondo" aria-hidden="true"></canvas>
 <img id="f3" src="{{f3.jpg}}" alt="" hidden>
 
 <header class="barra"><div class="ancho">
-  <a class="marca" href="#inicio"><img src="{{logo.png}}" alt="Anómala"><span>Escénica Sur</span></a>
+  <a class="marca" href="#inicio"><img src="{{logo.png}}" alt="Anómala"><span>Escénica Sur</span></a><span class="sello">Borrador</span>
   <button id="abrir" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
   <nav id="menu" aria-label="Principal"><ul>
     <li><a href="#quienes">Quiénes somos</a></li><li><a href="#trabajos">Trabajos</a></li><li><a href="#como">Cómo trabajamos</a></li><li><a class="con" href="#contacto">Contacto</a></li>
@@ -196,7 +226,7 @@ footer .pausa{display:block;margin:1.6rem auto 0}
 <main id="contenido">
 <section class="portada ventana" id="inicio">
   <div class="dice">
-    <h1><span class="cartel t1" style="--g:-4deg"><img src="{{logo.png}}" alt="Anómala"></span> <span class="cartel t2" style="--g:-3deg;--d:-3s">ESCÉNICA</span> <span class="cartel t3" style="--g:2deg;--d:-6s">SUR</span></h1>
+    <h1><span class="sur" aria-hidden="true">{{mapa.svg}}</span><span class="cartel t1" style="--g:-4deg"><img src="{{logo.png}}" alt="Anómala"></span> <span class="cartel t2" style="--g:-3deg">ESCÉNICA</span> <span class="cartel t3" style="--g:2deg">SUR</span></h1>
     <div class="resto">
       <p class="que-es">Compañía independiente de teatro-danza y diversidad</p>
       <p class="con-quien">Trabajamos junto a personas históricamente denominadas “discapacitadas”, que entendemos como multicapacitadas.</p>
@@ -210,7 +240,7 @@ footer .pausa{display:block;margin:1.6rem auto 0}
 </section>
 
 <section class="seccion liso" id="quienes"><div class="ancho">
-  <h2>Quiénes somos<img class="cara" src="{{smile.png}}" alt=""></h2>
+  <h2>Quiénes somos<svg class="cara anima" viewBox="0 0 480 480" aria-hidden="true"><g class="cabeza"><circle cx="240" cy="239" r="229" fill="none" stroke="#211b34" stroke-width="19"/><g class="mira" stroke="#211b34" stroke-linecap="round"><g class="pest" stroke-width="32"><path d="M205 116 191 160"/><path d="M341 160 326 204"/></g><path class="risa" fill="none" stroke-width="19" d="M158 218C154 292 200 320 241 320C282 320 308 298 321 270"/></g></g></svg></h2>
   <p class="idea">No es el cuerpo el que discapacita, sino el entorno.</p>
   <div class="foto grupal" data-a="1" data-b="3" data-pos=".5,.6" data-posb=".5,.42"><img src="{{f1.jpg}}" alt="Dos fotos que se alternan: el grupo en la vereda con los brazos en alto, y el grupo en fila, de perfil, frente a la misma casa."></div>
   <div class="dos">
@@ -239,17 +269,17 @@ footer .pausa{display:block;margin:1.6rem auto 0}
   <h2>Cómo trabajamos</h2>
   <p class="bajo">Trabajamos por períodos de investigación, exposición y descanso. Organizamos nuestro trabajo en 3 períodos de 4 meses, constituido por las siguientes etapas:</p>
   <ol class="etapas">
-    <li><img src="{{shapes.png}}" alt=""><h3>1. Investigación</h3><p>Pruebas, prácticas, intercambios, recopilación de información, reuniones.</p></li>
-    <li><img src="{{together.png}}" alt=""><h3>2. Exposición</h3><p>Organización y producción de eventos y fechas. Ensayos, toma de decisiones u formateo. O sea, como exponemos lo que investigamos.</p></li>
-    <li><img src="{{glass.png}}" alt=""><h3>3. Descanso</h3><p>Receso de trabajo, decantación creativa individual o en grupos más pequeños. Libertad.</p></li>
+    <li><svg class="anima figuras" viewBox="-14 -14 490 512" aria-hidden="true"><g class="f-tri"><path d="M42 7 232 158 6 254Z"/><g class="pest"><circle class="n" cx="80" cy="130" r="9"/><circle class="n" cx="131" cy="111" r="9"/></g><path d="M97 148Q131 159 151 130"/></g><g class="f-cir"><circle cx="166" cy="352" r="122"/><g class="pest"><circle class="n" cx="142" cy="267" r="9"/><circle class="n" cx="208" cy="306" r="9"/></g><path d="M151 306Q158 284 181 283"/><path class="boca" d="M158 339 200 329 206 350C207 379 172 381 165 362Z"/></g><g class="f-cua"><path d="M255 71 451 134 389 331 193 268Z"/><g class="pest"><circle class="n" cx="282" cy="170" r="9"/><circle class="n" cx="341" cy="179" r="9"/></g><circle class="n" cx="307" cy="188" r="9"/><circle class="boca" cx="327" cy="225" r="21"/></g></svg><h3>1. Investigación</h3><p>Pruebas, prácticas, intercambios, recopilación de información, reuniones.</p></li>
+    <li><svg class="anima juntes" viewBox="0 0 480 209" role="img" aria-label="Do it together"><rect x="5" y="5" width="470" height="199" rx="22"/><image href="{{together-texto.png}}" x="16" y="18" width="448" height="50"/><g class="j1"><path d="M115 84 63 181 167 181Z"/><circle class="n" cx="107" cy="151" r="6"/><circle class="n" cx="129" cy="140" r="6"/><path d="M126 163Q136 163 135 154"/></g><g class="j2"><circle cx="238" cy="133" r="49"/><circle class="n" cx="222" cy="109" r="6"/><circle class="n" cx="240" cy="113" r="6"/><circle class="n" cx="258" cy="109" r="6"/><path class="boca" d="M216 127H264C262 157 218 157 216 127Z"/></g><g class="j3"><path d="M319 87H414V182H319Z"/><circle class="n" cx="343" cy="116" r="6"/><circle class="n" cx="378" cy="125" r="6"/><path d="M360 121 355 133"/><path d="M352 147Q372 157 386 140"/></g></svg><h3>2. Exposición</h3><p>Organización y producción de eventos y fechas. Ensayos, toma de decisiones u formateo. O sea, como exponemos lo que investigamos.</p></li>
+    <li><svg class="anima reloj" id="reloj" viewBox="-20 -20 384 520" aria-hidden="true"><g id="gira"><rect x="20" y="8" width="304" height="46" rx="23"/><rect x="20" y="426" width="304" height="46" rx="23"/><path d="M66 54V130C66 190 100 225 150 240C100 255 66 290 66 350V426M278 54V130C278 190 244 225 194 240C244 255 278 290 278 350V426"/><path id="ar1"/><path id="ar2"/><circle class="n grano" r="6"/><circle class="n grano" r="6"/><circle class="n grano" r="6"/></g></svg><h3>3. Descanso</h3><p>Receso de trabajo, decantación creativa individual o en grupos más pequeños. Libertad.</p></li>
   </ol>
   <div class="fluxus">
-    <h3>Un arte accesible, procesual y relacional, donde la singularidad de cada participante es condición de la obra.</h3>
+    <h3>Un arte accesible, en proceso y en relación, donde cada participante cambia la obra.</h3>
     <div class="texto">
-      <p>Nuestra práctica encuentra en Fluxus un modelo de referencia conceptual y metodológica. Retomamos su concepción del arte como acción, como evento situado y como disolución de fronteras entre disciplinas.</p>
-      <p>De Fluxus nos interesa especialmente la noción de partitura abierta (event score): estructuras simples que habilitan múltiples interpretaciones, donde el proceso prevalece sobre el resultado. Nuestros dispositivos —site-specific, somáticos, acuáticos o sonoros— funcionan bajo esa lógica: marcos claros que activan experiencias imprevisibles.</p>
-      <p>Asimismo, compartimos su desjerarquización de roles (músicx, performer, espectador) y su apuesta por integrar arte y vida cotidiana. La transformación de lo doméstico, del cuerpo y del entorno en territorio creativo dialoga directamente con ese linaje.</p>
-      <p>Fluxus no opera para nosotrxs como cita estética, sino como fundamento ético.</p>
+      <p>Fluxus es una de las referencias que nos acompañan. Nos gusta cómo entiende el arte: como una acción, como algo que pasa en un lugar y un momento, sin tantas fronteras entre disciplinas.</p>
+      <p>De ahí tomamos la idea de partitura abierta (event score): consignas simples que cada quien interpreta a su manera, donde el proceso importa más que el resultado. Así funcionan nuestros dispositivos, sean site-specific, somáticos, acuáticos o sonoros: un marco claro y mucho lugar para lo imprevisible.</p>
+      <p>También compartimos las ganas de mezclar los roles (músicx, performer, espectador) y de acercar el arte a la vida cotidiana. La casa, el cuerpo y el entorno pueden volverse territorio creativo.</p>
+      <p>No lo seguimos como una regla. Es un punto de partida que mezclamos, discutimos y cambiamos según lo que pide cada encuentro.</p>
     </div>
   </div>
 </div></section>
@@ -267,7 +297,8 @@ const $=(s,r=document)=>[...r.querySelectorAll(s)], btns=$('.pausa');
 const menos=matchMedia('(prefers-reduced-motion: reduce)');
 let quieto=menos.matches;
 const glc=document.createElement('canvas'), gl=glc.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false});
-if(!gl){btns.forEach(b=>b.hidden=true);return}                       // sin WebGL quedan las fotos comunes
+const solo=()=>{const p=q=>{quieto=q;document.documentElement.classList.toggle('quieto',q);btns.forEach(b=>b.textContent=q?'Activar movimiento':'Pausar movimiento')};btns.forEach(b=>b.onclick=()=>p(!quieto));p(quieto)};
+if(!gl){solo();return}                       // sin WebGL quedan las fotos comunes
 
 const FS=`#version 300 es
 precision highp float;
@@ -316,7 +347,7 @@ const pr=gl.createProgram();
 gl.attachShader(pr,sh(gl.VERTEX_SHADER,`#version 300 es
 void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}`));
 gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
-if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){btns.forEach(b=>b.hidden=true);return}
+if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){solo();return}
 gl.useProgram(pr);
 const U={};for(const n of ['A','B','R','sA','sB','pA','pB','M','T','K','S','modo','px','I'])U[n]=gl.getUniformLocation(pr,n);
 gl.uniform1i(U.A,0);gl.uniform1i(U.B,1);
@@ -471,6 +502,24 @@ d.addEventListener('keydown',e=>{if(e.key==='ArrowRight')pasar(1);if(e.key==='Ar
 const segun=x=>{const i=ids.indexOf(location.hash.slice(1));if(i<0){propio=false;plegar()}else if(!d.open){propio=!!(history.state&&history.state.visor);abrir(i,false,x===true)}else if(i!==n)mostrar(i)};
 addEventListener('popstate',segun);
 if(ids.includes(location.hash.slice(1))){document.getElementById('trabajos').scrollIntoView({behavior:'instant'});segun(true)}
+})();
+
+/* ---- reloj de arena: cae, se llena abajo y se da vuelta ---- */
+(()=>{const R=document.getElementById('reloj'),g=document.getElementById('gira'),a1=document.getElementById('ar1'),a2=document.getElementById('ar2'),gr=[...R.querySelectorAll('.grano')];
+g.style.transformBox='view-box';g.style.transformOrigin='172px 240px';
+const CAE=8.5,GIRA=1.3,TOPE=78,FIN=212;                    // y del borde de arriba y del cuello
+const ancho=y=>y<130?82:82*Math.sqrt(Math.max(0,1-((y-130)/(FIN-130))**2));   // medio ancho del bulbo
+const bol=y0=>{let d='';for(let k=0;k<=14;k++){const y=y0+(FIN-y0)*k/14;d+=(k?'L':'M')+(172-ancho(y)).toFixed(1)+' '+y.toFixed(1)}for(let k=14;k>=0;k--){const y=y0+(FIN-y0)*k/14;d+='L'+(172+ancho(y)).toFixed(1)+' '+y.toFixed(1)}return d+'Z'};
+const domo=p=>{const b=480-TOPE,h=(FIN-TOPE)*p;let d='M90 '+b;for(let k=0;k<=28;k++){const x=-1+k/14,y=h*Math.pow(1-Math.pow(Math.abs(x),p>.6?2+(p-.6)*3:2),.5);d+='L'+(172+82*x).toFixed(1)+' '+(b-y).toFixed(1)}return d+'Z'};
+let t=2.2,antes=0,ve=false,corre=false;
+const dib=()=>{const c=t%(CAE+GIRA),p=Math.min(1,c/CAE),s=Math.max(0,(c-CAE)/GIRA),e=s*s*(3-2*s);
+  a1.setAttribute('d',p<.97?bol(TOPE+(FIN-TOPE)*Math.min(.97,p)):'');a2.setAttribute('d',p>.03?domo(p):'');
+  g.style.transform='rotate('+(-2.6+180*e)+'deg)';
+  gr.forEach((o,i)=>{const q=(t*1.1+i/3)%1,y=222+q*q*150,piso=480-TOPE-(FIN-TOPE)*p;o.setAttribute('cx',172);o.setAttribute('cy',y);o.style.opacity=s>0||p>.96||y>piso-4?0:1})};
+const paso=ms=>{if(!ve||document.documentElement.classList.contains('quieto')){corre=false;return}requestAnimationFrame(paso);if(ms-antes<31)return;t+=Math.min(.06,(ms-antes)/1000);antes=ms;dib()};
+const ya=()=>{if(ve&&!corre){corre=true;requestAnimationFrame(paso)}};
+dib();new IntersectionObserver(l=>{ve=l[0].isIntersecting;ya()}).observe(R);new MutationObserver(ya).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+window.__reloj=x=>{t=x;dib()};
 })();
 </script>
 </body></html>
