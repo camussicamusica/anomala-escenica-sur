@@ -2,7 +2,7 @@ import json,re,base64,os
 from fondos_datos import D,F
 d=os.path.dirname(os.path.abspath(__file__));rd=lambda p:open(d+'/'+p).read()
 t=rd('template.html');font=t[t.index('@font-face'):t.index(':root{')];G=json.loads(rd('guia.json'))
-# compartido.json: {"doc": "link al Google Doc"}. Sin eso, «Completar» abre WhatsApp.
+# compartido.json: {"url": "https://script.google.com/macros/s/…/exec"}. Sin eso, las respuestas se mandan por WhatsApp.
 C=json.loads(rd('compartido.json')) if os.path.exists(d+'/compartido.json') else {}
 # lo privado nunca llega a la página: solo si está o no está
 DP={k:dict(q=v[1],h=v[2],p=v[3],es='' if v[3] else v[4],en='' if v[3] else v[5],ok=1 if v[3] and v[4] else 0) for k,v in D.items()}
@@ -21,7 +21,8 @@ button,.bt{font:700 1rem/1.2 DM,sans-serif;min-height:44px;padding:.5rem 1.1rem;
 #barra{height:6px;background:#aaa69c}#barra i{display:block;height:100%;width:0;background:#6a5ba0}
 details.tr{margin-top:.8rem}details.tr p{margin:.7rem 0;max-width:68ch}details.tr summary{font:700 1rem DM;cursor:pointer;min-height:44px;display:flex;align-items:center}
 .av{background:var(--t);color:#e6e4dc;padding:1.3rem 1.5rem;margin:1.3rem 0}.av strong{font:700 1.25rem/1.3 Plex,monospace;display:block;margin-bottom:.4rem}.av p{max-width:68ch}
-small{display:block;font-size:.95rem;color:#4a4558;margin:.1rem 0 .35rem}select{font:inherit;color:inherit;padding:.6rem .7rem;background:#fff;border:1px solid #6f6a7c;border-radius:0}
+small{display:block;font-size:.95rem;color:#4a4558;margin:.1rem 0 .35rem}input,textarea{width:100%;font:inherit;color:inherit;padding:.6rem .7rem;background:#fff;border:1px solid #6f6a7c;border-radius:0}textarea{min-height:88px;resize:vertical;field-sizing:content}label{font-weight:700;display:block}.qn{max-width:22rem;margin-top:1rem}.cas{margin-top:.6rem}.cas .ok{font-weight:400;margin-top:.5rem}.cas .ok:empty{display:none}.cas .ya3{border-left:4px solid var(--t);padding-left:.7rem;margin:0 0 .6rem}.cas .lin{margin-top:.6rem}
+select{font:inherit;color:inherit;padding:.6rem .7rem;background:#fff;border:1px solid #6f6a7c;border-radius:0}
 .lin{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin-top:1.2rem}footer{padding:3rem 0}
 body{overflow-wrap:break-word}select,input,textarea,button{max-width:100%}h3,label,summary b{overflow-wrap:anywhere;min-width:0}
 .bt{display:inline-flex;align-items:center;text-decoration:none}a.bt:hover{background:#fff}a.fu:hover{background:#000}.gr{min-height:56px;font-size:1.1rem;padding:.6rem 1.5rem}
@@ -55,7 +56,7 @@ async function copiar(t,b){let ok=true;try{await navigator.clipboard.writeText(t
  const pinta=()=>{$('play').textContent=quiere?'Pausar':fin?'Escuchar de nuevo':(n||au.currentTime>.1?'Seguir':'Escuchar')};
  const ir=(i,s)=>{n=i;fin=false;const g=G[n];$('dt').textContent=g.t;$('ds').textContent=g.s;$('dp').replaceChildren(...g.p.map(x=>E('li',{textContent:x})));$('di').src=dib[g.d];$('num').textContent=(n+1)+' de '+G.length;
   $('irs').hidden=!g.ir;if(g.ir){$('irs').href='#'+g.ir[0];$('irs').textContent=g.ir[1]}$('err').hidden=true;
-  $('ant').disabled=!n;$('sig').disabled=n==G.length-1;cambia=true;au.src='audio/'+(n+1)+'.mp3?v=4';au.playbackRate=vel;cap();if(s)toca();else pinta()};
+  $('ant').disabled=!n;$('sig').disabled=n==G.length-1;cambia=true;au.src='audio/'+(n+1)+'.mp3?v=5';au.playbackRate=vel;cap();if(s)toca();else pinta()};
  const toca=()=>{quiere=true;fin=false;au.play().then(()=>{$('err').hidden=true;cambia=false}).catch(e=>{if(e.name!=='AbortError'){quiere=false;$('err').hidden=false;pinta()}});pinta()};
  const boton=()=>{if(quiere){quiere=false;au.pause();pinta()}else if(fin)ir(0,true);else toca()};
  $('play').onclick=boton;$('oir').onclick=()=>{$('deck').scrollIntoView({block:'start'});if(!quiere)boton()};
@@ -81,18 +82,32 @@ function estado(x){const h=new Date();if(x.r=='siempre')return{a:1,g:'Siempre ab
 const hay=x=>!!D[x].es||!!D[x].ok,pub=x=>D[x].es&&!D[x].p;
 const est=i=>{const n=i[2].filter(hay).length;return n==i[2].length?'Listo':n?'Falta una parte':'Falta'};
 const cuenta=f=>{const t=[...new Set(f.i.flatMap(i=>i[2]))];return[t.filter(hay).length,t.length]};
-function completar(x){const d=D[x],m='Hola Sofi, va un dato de Anómala.\n\n'+d.q+'\n',a=E('a',{className:'bt',textContent:'Completar este dato',target:'_blank',rel:'noopener',href:C.doc||'https://wa.me/?text='+encodeURIComponent(m)});a.setAttribute('aria-label','Completar este dato: '+d.q);return a}
-const como=C.doc?'El botón abre el documento compartido. Busquen la pregunta, escriban abajo y listo: se guarda solo.':'El botón abre WhatsApp con la pregunta ya escrita. Agreguen la respuesta, elijan a Sofi y envíen.';
-const hueco=x=>E('div',{className:'fal'},E('p',{textContent:D[x].q}),D[x].h?E('small',{textContent:D[x].h}):null,E('div',{className:'lin'},completar(x)));
+/* contestar en la página: se guarda mientras escriben y, al enviar, va a la planilla de Sofi */
+let mem={},hayYa=new Set();const KB='anomala-casilleros-v1',ls={g(){try{return JSON.parse(localStorage.getItem(KB))||mem}catch(e){return mem}},s(k,v){const o=ls.g();o[k]=v;mem=o;try{localStorage.setItem(KB,JSON.stringify(o))}catch(e){}}};
+const como=C.url?'Escriban la respuesta y toquen «Guardar». Le llega a Sofi, que la revisa y actualiza la página.':'Escriban la respuesta y toquen «Mandar a Sofi»: se abre WhatsApp con todo escrito.';
+const ya=x=>{const e=ls.g()['ok_'+x];return e?'Ya la mandaron: «'+e+'». Sofi la va a revisar.':hayYa.has(x)?'Alguien del grupo ya la contestó. Sofi la va a revisar.':''};
+let nc=0;function casilla(x,ini){const d=D[x],a=E('textarea',{id:'c'+(++nc),rows:3,maxLength:8000,value:ls.g()['b_'+x]??ini??''}),b=E('button',{type:'button',className:'fu',textContent:C.url?'Guardar':'Mandar a Sofi'}),m=E('p',{className:'ok'}),y=E('p',{className:'ok ya3',textContent:ya(x)});m.setAttribute('role','status');y.dataset.x=a.dataset.x=x;a.setAttribute('aria-label',d.q);
+ b.setAttribute('aria-label',b.textContent+': '+d.q);a.oninput=()=>{ls.s('b_'+x,a.value);m.textContent='';document.querySelectorAll('textarea[data-x="'+x+'"]').forEach(o=>{if(o!==a)o.value=a.value})};
+ b.onclick=async()=>{const v=a.value.trim();if(!v||v===(ini||'').trim()){m.textContent=v?'Todavía no cambiaron nada.':'Primero escriban la respuesta.';a.focus();return}
+  if(!C.url){open('https://wa.me/?text='+encodeURIComponent('Hola Sofi, va un dato de Anómala.\n\n'+d.q+'\n'+v),'_blank','noopener');return}
+  b.disabled=true;m.textContent='Guardando…';const ct=new AbortController(),t=setTimeout(()=>ct.abort(),30000);
+  try{const z=await(await fetch(C.url,{method:'POST',signal:ct.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({id:x,r:v,q:ls.g().quien||''})})).json();if(!z.ok)throw 0;ls.s('ok_'+x,v.length>120?v.slice(0,120)+'…':v);m.textContent='Guardado. Gracias.';marcas()}
+  catch(e){m.textContent='No se pudo guardar. Su respuesta sigue acá: revisen la conexión y toquen otra vez.'}clearTimeout(t);b.disabled=false};
+ return E('div',{className:'cas'},y,a,E('div',{className:'lin'},b),m)}
+const marcas=()=>document.querySelectorAll('.ya3').forEach(p=>p.textContent=ya(p.dataset.x));
+if(C.url)fetch(C.url).then(r=>r.json()).then(z=>{hayYa=new Set(z.hay||[]);marcas()}).catch(()=>{});
+const priv=x=>D[x].p?'Esto no se publica: lo ve solo Sofi. ':'';
+const hueco=x=>E('div',{className:'fal'},E('p',{textContent:D[x].q}),D[x].h||D[x].p?E('small',{textContent:(D[x].h?D[x].h+' ':'')+priv(x)}):null,casilla(x));
+const cambiar=x=>{const c=E('details',{className:'tr'},E('summary',{textContent:'Cambiar este texto: '+D[x].q}));c.addEventListener('toggle',()=>{if(c.open&&!c._h){c._h=1;if(D[x].h)c.append(E('small',{textContent:D[x].h}));c.append(casilla(x,D[x].es))}});return c};
 const est2=f=>f.z?{a:-1,g:f.z,t:f.f}:estado(f);
 
 /* ---- lista de fondos ---- */
 function lista(){const s={2:[],1:[],0:[],'-1':[]};F.forEach(f=>{const e=est2(f),[n,t]=cuenta(f);s[f.id=='awesome'?2:e.a].push(E('li',{},E('a',{href:'#'+f.id},E('span',{className:'et'+(e.a==1?' ab':''),textContent:e.g}),E('b',{textContent:f.n}),E('span',{className:'m',textContent:f.m}),E('span',{textContent:f.que}),E('span',{className:'av2'},'Tenemos '+n+' de '+t+' datos',E('span',{className:'bar'},E('i',{style:'width:'+Math.round(n/t*100)+'%'}))))))});
  $('ls').replaceChildren(...[[2,'Para empezar'],[1,'Abiertos ahora'],[0,'Abren pronto'],[-1,'Hoy cerrados o sin fecha']].filter(([k])=>s[k].length).flatMap(([k,t])=>[E('h3',{textContent:t,style:'margin-top:1.8rem'}),k==-1?E('p',{className:'b',textContent:'Pueden abrirlos igual, para ir juntando lo que piden.'}):null,E('ul',{className:'lis'},...s[k])]).filter(Boolean))}
 const veces=x=>F.filter(f=>f.i.some(i=>i[2].includes(x))).length;
-$('fl').append(...Object.keys(D).filter(x=>!hay(x)).map(x=>[x,veces(x)+(x=='decide'?99:0)]).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([x])=>E('li',{},E('strong',{textContent:D[x].q}),E('small',{textContent:(D[x].h?D[x].h+' ':'')+(veces(x)>1?'Lo piden '+veces(x)+' fondos.':'Lo pide 1 fondo.')}),E('div',{className:'lin'},completar(x)))));
+$('fl').append(...Object.keys(D).filter(x=>!hay(x)).map(x=>[x,veces(x)+(x=='decide'?99:0)]).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([x])=>E('li',{},E('strong',{textContent:D[x].q}),E('small',{textContent:(D[x].h?D[x].h+' ':'')+priv(x)+(veces(x)>1?'Lo piden '+veces(x)+' fondos.':'Lo pide 1 fondo.')}),casilla(x))));
 document.querySelectorAll('.como').forEach(p=>p.textContent=como);
-if(C.doc)$('abredoc').href=C.doc;else $('abredoc').hidden=true;
+const nombre=i=>{i.value=ls.g().quien||'';i.oninput=()=>{ls.s('quien',i.value);document.querySelectorAll('.quien').forEach(o=>{if(o!==i)o.value=i.value})}};nombre($('qn1'));
 
 /* ---- un fondo: a la izquierda el fondo, a la derecha Anómala ---- */
 function uno(f){const e=est2(f),[n,t]=cuenta(f);
@@ -100,11 +115,12 @@ function uno(f){const e=est2(f),[n,t]=cuenta(f);
   ...[['Qué es',f.que],['Cuánto da',f.m],['Quién puede pedirlo',f.quien],['Cuándo',e.t+(f.desde?' Empiecen a mirar en '+f.desde+'.':'')],['A tener en cuenta',f.ojo],f.en?['Idioma','Es en inglés. Los textos que ya tenemos están traducidos por una inteligencia artificial: alguien que sepa inglés los tiene que leer antes de enviar.']:null].filter(Boolean).flatMap(([a,b])=>[E('h3',{textContent:a}),E('p',{textContent:b})]),
   E('div',{className:'lin'},E('a',{className:'bt',href:f.u,target:'_blank',rel:'noopener',textContent:'Ver la página del fondo'})));
  const der=E('div',{},E('h2',{textContent:'Lo que tenemos de Anómala'}),E('p',{className:'b'},E('strong',{textContent:'Tenemos '+n+' de '+t+' datos. '}),f.nota),E('p',{className:'b',textContent:como}));
+ const qi=E('input',{type:'text',id:'qn2',className:'quien',maxLength:60});nombre(qi);der.append(E('div',{className:'qn'},E('label',{htmlFor:'qn2',textContent:'¿Quién contesta? (opcional)'}),qi));
  f.i.forEach(([ti,max,ids],k)=>{const s=est([ti,max,ids]),L=ids.filter(pub),c=E('section',{className:'it'});const tx=l=>L.map(x=>D[x][l]).filter(Boolean).join('\n\n');
   c.append(E('h3',{},(k+1)+'. '+ti,E('span',{textContent:s})));if(max)c.append(E('small',{textContent:'Acepta hasta '+max.toLocaleString('es-AR')+' caracteres.'}));
   if(L.length){const es=tx('es'),en=tx('en');c.append(E('p',{className:'tex',textContent:es}));const l=E('div',{className:'lin'});const b=E('button',{type:'button',textContent:f.en?'Copiar en inglés':'Copiar'});b.setAttribute('aria-label',b.textContent+': '+ti);b.onclick=()=>copiar(f.en?en:es,b);l.append(b);c.append(l);
-   if(f.en)c.append(E('details',{className:'tr'},E('summary',{textContent:'Leer la versión en inglés'}),E('p',{className:'tex',lang:'en',textContent:en})))}
-  ids.filter(x=>D[x].p&&D[x].ok).forEach(x=>c.append(E('p',{className:'ya2',textContent:'Ya lo tenemos, guardado en el documento: '+D[x].q})));
+   if(f.en)c.append(E('details',{className:'tr'},E('summary',{textContent:'Leer la versión en inglés'}),E('p',{className:'tex',lang:'en',textContent:en})));L.forEach(x=>c.append(cambiar(x)))}
+  ids.filter(x=>D[x].p&&D[x].ok).forEach(x=>c.append(E('p',{className:'ya2',textContent:'Ya lo tenemos, guardado aparte porque es privado: '+D[x].q})));
   ids.filter(x=>!hay(x)).forEach(x=>c.append(hueco(x)));der.append(c)});
  const fa=[...new Set(f.i.flatMap(i=>i[2]))].filter(x=>!hay(x)).length,pr=E('section',{className:'it'});pr.append(E('h3',{textContent:'Para presentarse'}),E('p',{className:'b',textContent:fa?(fa==1?'Todavía falta 1 dato.':'Todavía faltan '+fa+' datos.')+' Complétenlos primero.':'No falta ningún dato. Léanlo todo una vez más, en voz alta.'}));
  if(e.a==0)pr.append(E('p',{className:'b',textContent:'Todavía no lo envíen: '+e.g.toLowerCase()+'.'}));if(e.a==-1)pr.append(E('p',{className:'b',textContent:'Ahora no se puede enviar. Pueden dejarlo listo para cuando abra.'}));
@@ -130,8 +146,7 @@ h=f'''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="vie
 <p class="b" id="viejo" hidden><strong>Tienen respuestas de la versión anterior guardadas en este aparato.</strong> <button id="cv" type="button">Copiar esas respuestas</button></p>
 <div class="lin"><a class="bt fu gr" href="#fondos">Elegir un fondo</a><button class="gr" id="oir">Escuchar la guía</button></div></section>
 <section class="f" id="fondos"><h2>Elijan un fondo</h2><div id="ls"></div><p class="b">Relevado el 19 de diciembre de 2026. Montos, fechas y condiciones pueden cambiar: antes de presentarse, lean las bases.</p></section>
-<section class="f" id="faltan"><h2>Lo que más falta</h2><p class="b">Cada dato se escribe una sola vez y sirve para todos los fondos que lo piden. Empiecen por estos.</p><p class="b como"></p><ul class="faltan" id="fl"></ul><div class="lin"><a class="bt fu" id="abredoc" target="_blank" rel="noopener">Abrir el documento compartido</a></div>
-<p class="b"><strong>No manden ni escriban</strong> números de DNI, CUIT o CBU, ni diagnósticos o datos de salud.</p></section>
+<section class="f" id="faltan"><h2>Lo que más falta</h2><p class="b">Cada dato se escribe una sola vez y sirve para todos los fondos que lo piden. Empiecen por estos.</p><p class="b como"></p><div class="qn"><label for="qn1">¿Quién contesta? (opcional)</label><input id="qn1" class="quien" type="text" maxlength="60"></div><ul class="faltan" id="fl"></ul><p class="b"><strong>No escriban</strong> números de DNI, CUIT o CBU, ni diagnósticos o datos de salud.</p></section>
 <section class="f"><h2>La guía, paso a paso</h2><div id="deck" role="region" aria-label="Guía con voz"><div class="dia"><div><h3 id="dt"></h3><p class="s" id="ds"></p><ul id="dp"></ul><a class="bt" id="irs" style="margin-top:1rem" href="#fondos"></a></div><img id="di" alt=""></div><div id="sub"><span id="subt"></span></div><div id="barra"><i id="bi"></i></div>
 <div class="ctl"><button class="fu" id="play">Escuchar</button><button id="ant">Anterior</button><button id="sig">Siguiente</button><button id="cc">Ocultar subtítulos</button><select id="vel" aria-label="Velocidad de la voz" style="width:auto;min-height:44px"><option value=".8">Más lento</option><option value="1" selected>Velocidad normal</option><option value="1.25">Más rápido</option></select><span id="num"></span></div></div>
 <audio id="au" preload="auto"></audio><p id="err" class="b" role="alert" hidden>No se pudo reproducir la voz. Pueden leer el texto completo acá abajo.</p>
