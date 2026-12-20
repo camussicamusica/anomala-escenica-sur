@@ -2,21 +2,19 @@ import subprocess,json,re,os
 d=os.path.dirname(os.path.abspath(__file__));A=d+'/../fondos/audio'
 G=[
 ("Cómo usar esta página","Para pedir plata para un proyecto",["Pueden pausar cuando quieran","Tiene voz y subtítulos","No hace falta hacerlo todo hoy"],"smile",None,
- "Hola. Esta página los ayuda a pedir plata para un proyecto, paso a paso. Pueden pausar esta guía, o repetirla, todas las veces que quieran. Y no hace falta hacer todo hoy."),
+ "Hola. Esta página los ayuda a pedir plata para un proyecto de Anómala. Pueden pausar esta guía, o repetirla, todas las veces que quieran."),
 ("Qué es un fondo","Dinero para hacer un proyecto",["No es un préstamo","Hay que contar en qué se gasta","Se pide con un formulario"],"together",None,
  "Un fondo da dinero para hacer un proyecto. No es un préstamo. Para pedirlo se completa un formulario: quiénes son, qué quieren hacer, y en qué van a gastar la plata."),
-("Empiecen por uno","Awesome Disability",["Da 1.000 dólares","Recibe del 1 al 10 de cada mes","Es para proyectos liderados por personas con discapacidad"],"shapes",["postular","Ver este fondo"],
- "Les proponemos empezar por uno solo: Awesome Disability. Da mil dólares, y recibe pedidos del uno al diez de cada mes. Es para proyectos liderados por personas con discapacidad."),
-("Paso 1. Contesten","Preguntas cortas, en español",["Una frase alcanza","Se guarda mientras escriben","Si no saben algo, pregunten al grupo"],"together",["paso1","Ir a las preguntas"],
- "Paso uno. Contesten unas preguntas cortas, en español. Con una frase alcanza. Se guarda mientras escriben, así que pueden seguir otro día en el mismo aparato. Si no saben algo, pregunten al grupo."),
-("Paso 2. Háganlo suyo","Los textos se arman solos",["Léanlos en voz alta","Cambien lo que no suene a ustedes","Cuenten algo que pasó de verdad"],"smile",["paso2","Ir a los textos"],
- "Paso dos. Con sus respuestas, los textos se arman solos. Pero son un comienzo. Ustedes conocen este trabajo mejor que nadie. Léanlos en voz alta, cambien lo que no suene a ustedes, y cuenten algo que haya pasado de verdad."),
-("Pásenlo al inglés","Este fondo lo pide así",["Se lo mandan a Sofi, o usan el traductor","Peguen la traducción: queda guardada","Que alguien la lea antes de enviar"],"shapes",["paso2","Ir a los textos"],
- "Este fondo pide las respuestas en inglés. Pueden mandarle todo a Sofi, o usar el botón para traducir. Después, peguen cada traducción en su lugar, y queda guardada. Lo importante es que alguien que sepa inglés la lea antes de enviar."),
-("Paso 3. Péguenlo","En el formulario del fondo",["Un botón abre el formulario","Copien y peguen en el mismo orden","Revisen nombre y mail"],"glass",["paso3","Ir al último paso"],
- "Paso tres. Un botón abre el formulario del fondo. Los textos están en el mismo orden que las preguntas. Copien uno, péguenlo, y sigan con el otro. Antes de enviar, revisen el nombre y el mail."),
-("Y después","Queda todo para la próxima",["Hay más fondos, con sus fechas","Los textos se pueden volver a usar","Si se traban, escríbanle a Sofi"],"smile",["paso1","Empezar el paso 1"],
- "Eso es todo. Más abajo hay otros fondos, con sus fechas. La primera vez cuesta más. Después, los textos ya están, y solo hay que adaptarlos. Si se traban, escríbanle a Sofi. Mucha suerte."),
+("Elijan un fondo","Tóquenlo para abrirlo",["Arriba están los que se pueden pedir","Cada uno dice cuándo cierra","Empiecen por Awesome Disability"],"shapes",["fondos","Ver los fondos"],
+ "Primero, elijan un fondo de la lista. Cada uno dice cuánto da y cuándo cierra. Para empezar, les proponemos Awesome Disability."),
+("Miren qué falta","El fondo y Anómala, juntos",["Primero, qué pide el fondo","Después, lo que ya tenemos escrito","Lo vacío es lo que falta"],"glass",["fondos","Ver los fondos"],
+ "Al abrirlo, van a ver qué es ese fondo, y lo que ya tenemos de Anómala para pedirlo. Lo que está escrito, ya está. Lo que aparece vacío, es porque todavía falta ese dato."),
+("Completen un dato","De a uno, sin apuro",["Toquen «Completar este dato»","Una frase alcanza","Sirve para todos los fondos"],"together",["faltan","Ver qué falta"],
+ "Para completar un dato, toquen el botón que está al lado, y escriban la respuesta. Una frase alcanza. Cada dato se escribe una sola vez, y sirve para todos los fondos."),
+("Háganlo suyo","Los textos son un comienzo",["Léanlos en voz alta","Cambien lo que no suene a ustedes","Cuenten algo que pasó de verdad"],"smile",None,
+ "Los textos que ya están son un comienzo. Ustedes conocen este trabajo mejor que nadie. Léanlos en voz alta, y cambien lo que no suene a ustedes."),
+("Preséntense","Cuando no falte nada",["Copien cada texto","Péguenlo en el formulario del fondo","Que otra persona lo lea antes"],"glass",["fondos","Elegir un fondo"],
+ "Cuando no falte nada, abran el formulario del fondo, copien cada texto, y péguenlo. Antes de enviar, pidan que otra persona lo lea. Si se traban, escríbanle a Sofi. Mucha suerte."),
 ]
 from concurrent.futures import ThreadPoolExecutor
 t=lambda s:(lambda h,m,x:int(h)*3600+int(m)*60+float(x.replace(',','.')))(*s.split(':'))
