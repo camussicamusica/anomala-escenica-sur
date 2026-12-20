@@ -8,7 +8,8 @@ Q=[[k,v[0],v[1],'' if v[3] else v[4],'Solo en la planilla' if v[3] else 'Puede i
 open(d+'/planilla.gs','w').write('''// Anómala: recibe las respuestas de la página de fondos y las guarda en una planilla.
 const CLAVE = %s;
 const PREGUNTAS = %s;
-function preparar() { Logger.log('Planilla lista: ' + libro().getUrl()); }
+// Se ejecuta la primera vez y cada vez que se agrega una pregunta (siempre al final de la lista).
+function preparar() { const l = libro(); l.getSheetByName('Anómala').getRange(2, 1, PREGUNTAS.length, 5).setValues(PREGUNTAS); Logger.log('Planilla lista: ' + l.getUrl()); }
 function libro() {
   const p = PropertiesService.getScriptProperties(), id = p.getProperty('id');
   if (id) return SpreadsheetApp.openById(id);
