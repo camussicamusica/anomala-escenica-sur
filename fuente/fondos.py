@@ -21,7 +21,7 @@ button,.bt{font:700 1rem/1.2 DM,sans-serif;min-height:44px;padding:.5rem 1.1rem;
 #barra{height:6px;background:#aaa69c}#barra i{display:block;height:100%;width:0;background:#6a5ba0}
 details.tr{margin-top:.8rem}details.tr p{margin:.7rem 0;max-width:68ch}details.tr summary{font:700 1rem DM;cursor:pointer;min-height:44px;display:flex;align-items:center}
 .av{background:var(--t);color:#e6e4dc;padding:1.3rem 1.5rem;margin:1.3rem 0}.av strong{font:700 1.25rem/1.3 Plex,monospace;display:block;margin-bottom:.4rem}.av p{max-width:68ch}
-small{display:block;font-size:.95rem;color:#4a4558;margin:.1rem 0 .35rem}input,textarea{width:100%;font:inherit;color:inherit;padding:.6rem .7rem;background:#fff;border:1px solid #6f6a7c;border-radius:0}textarea{min-height:88px;resize:vertical;field-sizing:content}label{font-weight:700;display:block}.qn{max-width:22rem;margin-top:1rem}.cas{margin-top:.6rem}.cas .ok{font-weight:400;margin-top:.5rem}.cas .ok:empty{display:none}.cas .ya3{border-left:4px solid var(--t);padding-left:.7rem;margin:0 0 .6rem}.cas .lin{margin-top:.6rem}
+small{display:block;font-size:.95rem;color:#4a4558;margin:.1rem 0 .35rem}input,textarea{width:100%;font:inherit;color:inherit;padding:.6rem .7rem;background:#fff;border:1px solid #6f6a7c;border-radius:0}textarea{min-height:88px;resize:vertical;field-sizing:content}label{font-weight:700;display:block}.qn{max-width:22rem;margin-top:1rem}.cas{margin-top:.6rem}.dic{display:flex;gap:.6rem;align-items:flex-start}.dic textarea{flex:1;min-width:0}.mic{flex:none;width:52px;height:52px;padding:0;display:grid;place-items:center;border-radius:50%}.mic.on{background:#a3262a;color:#fff;border-color:#a3262a;animation:late 1.4s infinite}@keyframes late{50%{box-shadow:0 0 0 7px #a3262a44}}@media(prefers-reduced-motion:reduce){.mic.on{animation:none;box-shadow:0 0 0 5px #a3262a44}}.cas .ok{font-weight:400;margin-top:.5rem}.cas .ok:empty{display:none}.cas .ya3{border-left:4px solid var(--t);padding-left:.7rem;margin:0 0 .6rem}.cas .lin{margin-top:.6rem}
 select{font:inherit;color:inherit;padding:.6rem .7rem;background:#fff;border:1px solid #6f6a7c;border-radius:0}
 .lin{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin-top:1.2rem}footer{padding:3rem 0}
 body{overflow-wrap:break-word}select,input,textarea,button{max-width:100%}h3,label,summary b{overflow-wrap:anywhere;min-width:0}
@@ -56,7 +56,7 @@ async function copiar(t,b){let ok=true;try{await navigator.clipboard.writeText(t
  const pinta=()=>{$('play').textContent=quiere?'Pausar':fin?'Escuchar de nuevo':(n||au.currentTime>.1?'Seguir':'Escuchar')};
  const ir=(i,s)=>{n=i;fin=false;const g=G[n];$('dt').textContent=g.t;$('ds').textContent=g.s;$('dp').replaceChildren(...g.p.map(x=>E('li',{textContent:x})));$('di').src=dib[g.d];$('num').textContent=(n+1)+' de '+G.length;
   $('irs').hidden=!g.ir;if(g.ir){$('irs').href='#'+g.ir[0];$('irs').textContent=g.ir[1]}$('err').hidden=true;
-  $('ant').disabled=!n;$('sig').disabled=n==G.length-1;cambia=true;au.src='audio/'+(n+1)+'.mp3?v=5';au.playbackRate=vel;cap();if(s)toca();else pinta()};
+  $('ant').disabled=!n;$('sig').disabled=n==G.length-1;cambia=true;au.src='audio/'+(n+1)+'.mp3?v=6';au.playbackRate=vel;cap();if(s)toca();else pinta()};
  const toca=()=>{quiere=true;fin=false;au.play().then(()=>{$('err').hidden=true;cambia=false}).catch(e=>{if(e.name!=='AbortError'){quiere=false;$('err').hidden=false;pinta()}});pinta()};
  const boton=()=>{if(quiere){quiere=false;au.pause();pinta()}else if(fin)ir(0,true);else toca()};
  $('play').onclick=boton;$('oir').onclick=()=>{$('deck').scrollIntoView({block:'start'});if(!quiere)boton()};
@@ -84,16 +84,30 @@ const est=i=>{const n=i[2].filter(hay).length;return n==i[2].length?'Listo':n?'F
 const cuenta=f=>{const t=[...new Set(f.i.flatMap(i=>i[2]))];return[t.filter(hay).length,t.length]};
 /* contestar en la página: se guarda mientras escriben y, al enviar, va a la planilla de Sofi */
 let mem={},hayYa=new Set();const KB='anomala-casilleros-v1',ls={g(){try{return JSON.parse(localStorage.getItem(KB))||mem}catch(e){return mem}},s(k,v){const o=ls.g();o[k]=v;mem=o;try{localStorage.setItem(KB,JSON.stringify(o))}catch(e){}}};
-const como=C.url?'Escriban la respuesta y toquen «Guardar». Le llega a Sofi, que la revisa y actualiza la página.':'Escriban la respuesta y toquen «Mandar a Sofi»: se abre WhatsApp con todo escrito.';
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const como=C.url?(SR?'Escriban la respuesta, o toquen el micrófono y hablen. Después toquen «Guardar».':'Escriban la respuesta y toquen «Guardar».')+' Le llega a Sofi, que la revisa y actualiza la página.':'Escriban la respuesta y toquen «Mandar a Sofi»: se abre WhatsApp con todo escrito.';
 const ya=x=>{const e=ls.g()['ok_'+x];return e?'Ya la mandaron: «'+e+'». Sofi la va a revisar.':hayYa.has(x)?'Alguien del grupo ya la contestó. Sofi la va a revisar.':''};
+/* dictado: el navegador pasa la voz a texto; acá no se guarda audio */
+let mic=null;
+const MIC='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>',ALTO='<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="6" y="6" width="12" height="12" fill="currentColor"/></svg>';
+function dictar(a,b,m,q){let r=null,base='',vivo=false,oyo=false;const pinta=()=>{b.innerHTML=vivo?ALTO:MIC;b.classList.toggle('on',vivo);b.setAttribute('aria-label',(vivo?'Terminar de grabar: ':'Contestar hablando: ')+q)};
+ const yo={fin(t){if(!vivo)return;vivo=false;if(mic===yo)mic=null;try{r.abort()}catch(e){}pinta();m.textContent=t??(oyo?'Listo. Léanlo, corrijan si hace falta y toquen «'+(C.url?'Guardar':'Mandar a Sofi')+'».':'No se escuchó nada. Toquen el micrófono y prueben otra vez.')}};
+ const arranca=()=>{base=a.value.trim();if(base)base+=' ';r=new SR();r.lang='es-AR';r.interimResults=true;r.continuous=!/Android/i.test(navigator.userAgent);const x=r;
+  r.onresult=e=>{if(!vivo||x!==r)return;const t=[...e.results].map(z=>z[0].transcript.trim()).filter(Boolean).join(' ');if(!t)return;oyo=true;a.value=(base+(base?t:t[0].toUpperCase()+t.slice(1))).slice(0,8000);a.dispatchEvent(new Event('input'));m.textContent='Grabando. Toquen el cuadrado para terminar.'};
+  r.onerror=e=>{if(x!==r||e.error==='aborted')return;if(e.error==='no-speech')return yo.fin();yo.fin(/not-allowed|service/.test(e.error)?'El micrófono está bloqueado. Permítanlo en el navegador, o escriban la respuesta.':e.error==='audio-capture'?'No encontramos un micrófono. Pueden escribir la respuesta.':'Se cortó la grabación. Lo que ya está escrito queda. Toquen el micrófono para seguir.')};
+  r.onend=()=>{if(vivo&&x===r)setTimeout(()=>{if(vivo&&x===r)try{arranca()}catch(e){yo.fin()}},150)};r.start()};
+ b.onclick=()=>{if(vivo)return yo.fin();if(mic)mic.fin();vivo=true;oyo=false;mic=yo;pinta();m.textContent='Grabando. Hablen, y toquen el cuadrado para terminar.';try{arranca()}catch(e){yo.fin('No se pudo abrir el micrófono. Pueden escribir la respuesta.')}};
+ a.addEventListener('input',e=>{if(e.isTrusted)yo.fin('')});pinta();return yo}
+addEventListener('hashchange',()=>mic&&mic.fin(''));addEventListener('pagehide',()=>mic&&mic.fin(''));
 let nc=0;function casilla(x,ini){const d=D[x],a=E('textarea',{id:'c'+(++nc),rows:3,maxLength:8000,value:ls.g()['b_'+x]??ini??''}),b=E('button',{type:'button',className:'fu',textContent:C.url?'Guardar':'Mandar a Sofi'}),m=E('p',{className:'ok'}),y=E('p',{className:'ok ya3',textContent:ya(x)});m.setAttribute('role','status');y.dataset.x=a.dataset.x=x;a.setAttribute('aria-label',d.q);
  b.setAttribute('aria-label',b.textContent+': '+d.q);a.oninput=()=>{ls.s('b_'+x,a.value);m.textContent='';document.querySelectorAll('textarea[data-x="'+x+'"]').forEach(o=>{if(o!==a)o.value=a.value})};
- b.onclick=async()=>{const v=a.value.trim();if(!v||v===(ini||'').trim()){m.textContent=v?'Todavía no cambiaron nada.':'Primero escriban la respuesta.';a.focus();return}
+ const g=SR?E('button',{type:'button',className:'mic'}):null;const dic=g&&dictar(a,g,m,d.q);
+ b.onclick=async()=>{if(dic)dic.fin('');const v=a.value.trim();if(!v||v===(ini||'').trim()){m.textContent=v?'Todavía no cambiaron nada.':'Primero escriban la respuesta.';a.focus();return}
   if(!C.url){open('https://wa.me/?text='+encodeURIComponent('Hola Sofi, va un dato de Anómala.\n\n'+d.q+'\n'+v),'_blank','noopener');return}
   b.disabled=true;m.textContent='Guardando…';const ct=new AbortController(),t=setTimeout(()=>ct.abort(),30000);
   try{const z=await(await fetch(C.url,{method:'POST',signal:ct.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({id:x,r:v,q:ls.g().quien||''})})).json();if(!z.ok)throw 0;ls.s('ok_'+x,v.length>120?v.slice(0,120)+'…':v);m.textContent='Guardado. Gracias.';marcas()}
   catch(e){m.textContent='No se pudo guardar. Su respuesta sigue acá: revisen la conexión y toquen otra vez.'}clearTimeout(t);b.disabled=false};
- return E('div',{className:'cas'},y,a,E('div',{className:'lin'},b),m)}
+ return E('div',{className:'cas'},y,E('div',{className:'dic'},g,a),E('div',{className:'lin'},b),m)}
 const marcas=()=>document.querySelectorAll('.ya3').forEach(p=>p.textContent=ya(p.dataset.x));
 if(C.url)fetch(C.url).then(r=>r.json()).then(z=>{hayYa=new Set(z.hay||[]);marcas()}).catch(()=>{});
 const priv=x=>D[x].p?'Esto no se publica: lo ve solo Sofi. ':'';
