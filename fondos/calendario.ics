@@ -1,0 +1,88 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Anomala Escenica Sur//Fondos//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Anómala: fondos
+X-WR-TIMEZONE:America/Argentina/Buenos_Aires
+X-WR-CALDESC:Fechas de los fondos para Anómala Escénica Sur. https://ca
+ mussicamusica.github.io/anomala-escenica-sur/fondos/
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:awesome-recibe-pedidos-2027-01-01@anomala-fondos
+DTSTAMP:20261221T171021Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270111
+RRULE:FREQ=MONTHLY;COUNT=12
+SUMMARY:Awesome Disability: recibe pedidos
+DESCRIPTION:Del 1 al 10 de cada mes.\nQué pide y qué falta: https://cam
+ ussicamusica.github.io/anomala-escenica-sur/fondos/#awesome
+URL:https://camussicamusica.github.io/anomala-escenica-sur/fondos/#awesom
+ e
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mecenazgo-empezar-a-mirar-si-abrió-2027-01-01@anomala-fondos
+DTSTAMP:20261221T171021Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Mecenazgo\, como persona: empezar a mirar si abrió
+DESCRIPTION:La última edición fue del 26 de febrero al 31 de marzo de 2
+ 026. Todavía no hay fecha nueva. La fecha nueva no está confirmada.\nQu
+ é pide y qué falta: https://camussicamusica.github.io/anomala-escenica-
+ sur/fondos/#mecenazgo
+URL:https://camussicamusica.github.io/anomala-escenica-sur/fondos/#mecena
+ zgo
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:claus-falta-una-semana-2027-01-04@anomala-fondos
+DTSTAMP:20261221T171021Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Prince Claus Seed Award: falta una semana
+DESCRIPTION:Cierra el 11 de enero de 2027 a las 13:00 de Argentina\, o an
+ tes si llega a 2.000 postulaciones.\nQué pide y qué falta: https://camu
+ ssicamusica.github.io/anomala-escenica-sur/fondos/#claus
+URL:https://camussicamusica.github.io/anomala-escenica-sur/fondos/#claus
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:claus-último-día-2027-01-11@anomala-fondos
+DTSTAMP:20261221T171021Z
+DTSTART:20270111T160000Z
+DURATION:PT30M
+SUMMARY:Prince Claus Seed Award: último día (13:00 de Argentina)
+DESCRIPTION:Cierra el 11 de enero de 2027 a las 13:00 de Argentina\, o an
+ tes si llega a 2.000 postulaciones.\nQué pide y qué falta: https://camu
+ ssicamusica.github.io/anomala-escenica-sur/fondos/#claus
+URL:https://camussicamusica.github.io/anomala-escenica-sur/fondos/#claus
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:int-empezar-a-mirar-si-abrió-2027-03-01@anomala-fondos
+DTSTAMP:20261221T171021Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Instituto Nacional del Teatro: empezar a mirar si abrió
+DESCRIPTION:Cerró el 30 de noviembre de 2026. El reglamento preveía de 
+ abril a noviembre. La fecha nueva no está confirmada.\nQué pide y qué 
+ falta: https://camussicamusica.github.io/anomala-escenica-sur/fondos/#int
+URL:https://camussicamusica.github.io/anomala-escenica-sur/fondos/#int
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:iberescena-empezar-a-mirar-si-abrió-2027-04-01@anomala-fondos
+DTSTAMP:20261221T171021Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270402
+SUMMARY:Iberescena\, Coproducción: empezar a mirar si abrió
+DESCRIPTION:La última edición fue del 26 de mayo al 23 de julio de 2026
+ . La fecha nueva no está confirmada.\nQué pide y qué falta: https://ca
+ mussicamusica.github.io/anomala-escenica-sur/fondos/#iberescena
+URL:https://camussicamusica.github.io/anomala-escenica-sur/fondos/#iberes
+ cena
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

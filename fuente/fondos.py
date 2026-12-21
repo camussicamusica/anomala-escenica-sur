@@ -1,5 +1,6 @@
 import json,re,base64,os
 from fondos_datos import D,F
+import calendario as CAL
 d=os.path.dirname(os.path.abspath(__file__));rd=lambda p:open(d+'/'+p).read()
 t=rd('template.html');font=t[t.index('@font-face'):t.index(':root{')];G=json.loads(rd('guia.json'))
 # compartido.json: {"url": "https://script.google.com/macros/s/…/exec"}. Sin eso, las respuestas se mandan por WhatsApp.
@@ -21,7 +22,8 @@ button,.bt{font:700 1rem/1.2 DM,sans-serif;min-height:44px;padding:.5rem 1.1rem;
 #barra{height:6px;background:#aaa69c}#barra i{display:block;height:100%;width:0;background:#6a5ba0}
 details.tr{margin-top:.8rem}details.tr p{margin:.7rem 0;max-width:68ch}details.tr summary{font:700 1rem DM;cursor:pointer;min-height:44px;display:flex;align-items:center}
 .av{background:var(--t);color:#e6e4dc;padding:1.3rem 1.5rem;margin:1.3rem 0}.av strong{font:700 1.25rem/1.3 Plex,monospace;display:block;margin-bottom:.4rem}.av p{max-width:68ch}
-small{display:block;font-size:.95rem;color:#4a4558;margin:.1rem 0 .35rem}input,textarea{width:100%;font:inherit;color:inherit;padding:.6rem .7rem;background:#fff;border:1px solid #6f6a7c;border-radius:0}textarea{min-height:88px;resize:vertical;field-sizing:content}label{font-weight:700;display:block}.qn{max-width:22rem;margin-top:1rem}.cas{margin-top:.6rem}.dic{display:flex;gap:.6rem;align-items:flex-start}.dic textarea,.dic input{flex:1;min-width:0}.dic input{min-height:52px}.mic{flex:none;width:52px;height:52px;padding:0;display:grid;place-items:center;border-radius:50%}.mic.on{background:#a3262a;color:#fff;border-color:#a3262a;animation:late 1.4s infinite}@keyframes late{50%{box-shadow:0 0 0 7px #a3262a44}}@media(prefers-reduced-motion:reduce){.mic.on{animation:none;box-shadow:0 0 0 5px #a3262a44}}.cas .ok{font-weight:400;margin-top:.5rem}.cas .ok:empty{display:none}.cas .ya3{border-left:4px solid var(--t);padding-left:.7rem;margin:0 0 .6rem}.cas .lin{margin-top:.6rem}
+small{display:block;font-size:.95rem;color:#4a4558;margin:.1rem 0 .35rem}input,textarea{width:100%;font:inherit;color:inherit;padding:.6rem .7rem;background:#fff;border:1px solid #6f6a7c;border-radius:0}textarea{min-height:88px;resize:vertical;field-sizing:content}label{font-weight:700;display:block}.qn{max-width:22rem;margin-top:1rem}.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:1rem;margin-top:1.4rem}.mes{border:2px solid var(--t);background:var(--p);padding:1rem 1.2rem}.mes ul{list-style:none;padding:0;margin:.6rem 0 0}.mes li{margin:.55rem 0;line-height:1.35}.mes b{display:block;font-size:.95rem}
+.cas{margin-top:.6rem}.dic{display:flex;gap:.6rem;align-items:flex-start}.dic textarea,.dic input{flex:1;min-width:0}.dic input{min-height:52px}.mic{flex:none;width:52px;height:52px;padding:0;display:grid;place-items:center;border-radius:50%}.mic.on{background:#a3262a;color:#fff;border-color:#a3262a;animation:late 1.4s infinite}@keyframes late{50%{box-shadow:0 0 0 7px #a3262a44}}@media(prefers-reduced-motion:reduce){.mic.on{animation:none;box-shadow:0 0 0 5px #a3262a44}}.cas .ok{font-weight:400;margin-top:.5rem}.cas .ok:empty{display:none}.cas .ya3{border-left:4px solid var(--t);padding-left:.7rem;margin:0 0 .6rem}.cas .lin{margin-top:.6rem}
 select{font:inherit;color:inherit;padding:.6rem .7rem;background:#fff;border:1px solid #6f6a7c;border-radius:0}
 .lin{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin-top:1.2rem}footer{padding:3rem 0}
 body{overflow-wrap:break-word}select,input,textarea,button{max-width:100%}h3,label,summary b{overflow-wrap:anywhere;min-width:0}
@@ -46,7 +48,7 @@ details.tr summary{text-decoration:underline;text-underline-offset:.2em}
 @media(max-height:640px){.izq{position:static;max-height:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}'''
 js=r'''
-const G=__G__,D=__D__,F=__F__,C=__C__;
+const G=__G__,D=__D__,F=__F__,C=__C__,EV=__EV__;
 const $=i=>document.getElementById(i),E=(t,o={},...h)=>{const e=Object.assign(document.createElement(t),o);e.append(...h.filter(x=>x!=null));return e};
 function copiado(b,t){b.dataset.t??=b.textContent;b.textContent=t;clearTimeout(b._r);b._r=setTimeout(()=>b.textContent=b.dataset.t,2200)}
 async function copiar(t,b){let ok=true;try{await navigator.clipboard.writeText(t)}catch(_){const x=E('textarea',{value:t});document.body.append(x);x.select();ok=document.execCommand('copy');x.remove();b.focus()}copiado(b,ok?'Copiado':'No se pudo copiar');return ok}
@@ -84,6 +86,11 @@ const est=i=>{const n=i[2].filter(hay).length;return n==i[2].length?'Listo':n?'F
 const cuenta=f=>{const t=[...new Set(f.i.flatMap(i=>i[2]))];return[t.filter(hay).length,t.length]};
 /* contestar en la página: se guarda mientras escriben y, al enviar, va a la planilla de Sofi */
 let mem={},hayYa=new Set();const KB='anomala-casilleros-v1',ls={g(){try{return JSON.parse(localStorage.getItem(KB))||mem}catch(e){return mem}},s(k,v){const o=ls.g();o[k]=v;mem=o;try{localStorage.setItem(KB,JSON.stringify(o))}catch(e){}}};
+/* fechas: se arman de los fondos y se ocultan las que ya pasaron */
+function fechas(){const h=new Date().toISOString().slice(0,10),M={},ps=[];for(const e of EV){if((e.h||e.d)<h)continue;const k=e.d.slice(0,7);(M[k]=M[k]||[]).push(e)}
+ const f=x=>new Date(x+'T12:00:00'),may=t=>t[0].toUpperCase()+t.slice(1),dia=e=>e.h?'Del '+f(e.d).getDate()+' al '+f(e.h).getDate():f(e.d).toLocaleDateString('es-AR',{weekday:'long',day:'numeric'})+(e.hora?', '+e.hora:'');
+ $('cal').replaceChildren(...Object.keys(M).sort().slice(0,6).map(k=>E('div',{className:'mes'},E('h3',{textContent:may(f(k+'-01').toLocaleDateString('es-AR',{month:'long',year:'numeric'}))}),E('ul',{},...M[k].map(e=>E('li',{},E('b',{textContent:may(dia(e))}),' ',E('a',{href:'#'+e.id,textContent:e.t})))))));
+ $('siempre').textContent=F.filter(x=>x.r=='siempre').map(x=>x.n).join(', ')||'ninguno';$('sinf').textContent=F.filter(x=>x.z&&!x.desde).map(x=>x.n).join(', ')}
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const como=C.url?(SR?'Escriban la respuesta, o toquen el micrófono y hablen. Después toquen «Guardar».':'Escriban la respuesta y toquen «Guardar».')+' Le llega a Sofi, que la revisa y actualiza la página.':'Escriban la respuesta y toquen «Mandar a Sofi»: se abre WhatsApp con todo escrito.';
 const ya=x=>{const e=ls.g()['ok_'+x];return e?'Ya la mandaron: «'+e+'». Sofi la va a revisar.':hayYa.has(x)?'Alguien del grupo ya la contestó. Sofi la va a revisar.':''};
@@ -148,16 +155,16 @@ function uno(f){const e=est2(f),[n,t]=cuenta(f);
 let pos=0,antes=null;function ruta(){const f=F.find(x=>'#'+x.id==location.hash);const era=!$('uno').hidden;$('uno').hidden=!f;$('todo').hidden=!!f;document.title=(f?f.n+' · ':'')+'Anómala: fondos';
  if(f){uno(f);if(!era){antes=f.id}scrollTo({top:0,behavior:'instant'});$('u1').focus({preventScroll:true});if(!$('au').paused)$('play').click()}
  else if(era){const h=location.hash.slice(1);if(h&&h!='fondos'&&$(h))$(h).scrollIntoView({behavior:'instant'});else{const a=document.querySelector('.lis a[href="#'+antes+'"]');if(a){a.scrollIntoView({block:'center',behavior:'instant'});a.focus({preventScroll:true})}}}}
-lista();addEventListener('hashchange',ruta);ruta();document.addEventListener('visibilitychange',()=>{if(!document.hidden)lista()});
+lista();fechas();addEventListener('hashchange',ruta);ruta();document.addEventListener('visibilitychange',()=>{if(!document.hidden)lista()});
 
 /* ---- lo que alguien haya escrito en la versión anterior no se pierde ---- */
 try{const t=[['anomala-awesome-v1'],['anomala-textos-v1'],['anomala-lista-v1'],['anomala-respuestas-v1']].flatMap(([k])=>{const v=JSON.parse(localStorage.getItem(k)||'null');return!v?[]:Array.isArray(v)?v.map(r=>r.p+': '+r.r):Object.entries(v).filter(([c,x])=>String(x).trim()&&!/^[gby]_/.test(c)).map(([c,x])=>c.replace(/^x_|^en_/,'')+': '+x)});if(t.length){$('viejo').hidden=false;$('cv').onclick=e=>copiar(t.join('\n\n'),e.target)}}catch(e){}
 '''
 b64=lambda n:"data:image/png;base64,"+base64.b64encode(open(d+'/src/'+n+'.png','rb').read()).decode()
 J=lambda o:json.dumps(o,ensure_ascii=False).replace('</','<\\/')
-for k,v in (('__G__',G),('__D__',DP),('__F__',F),('__C__',C)): js=js.replace(k,J(v))
+for k,v in (('__G__',G),('__D__',DP),('__F__',F),('__C__',C),('__EV__',CAL.pagina(CAL.eventos()))): js=js.replace(k,J(v))
 h=f'''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Anómala: fondos</title><style>{css}</style></head><body>
-<nav class="top" aria-label="Secciones"><div class="f"><a href="#fondos">Fondos</a><a href="#faltan">Qué falta</a><a href="#guia">Guía</a><a href="../">Ver la página</a></div></nav>
+<nav class="top" aria-label="Secciones"><div class="f"><a href="#fondos">Fondos</a><a href="#fechas">Fechas</a><a href="#faltan">Qué falta</a><a href="#guia">Guía</a><a href="../">Ver la página</a></div></nav>
 <main>
 <div id="uno" class="f" hidden><a class="bt" href="#fondos">Volver a los fondos</a><h1 id="u1" tabindex="-1" style="margin-top:1.1rem;outline:0"></h1><div class="dos" id="u2"></div><a class="arr" href="#fondos">Volver a los fondos</a></div>
 <div id="todo">
@@ -165,6 +172,9 @@ h=f'''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="vie
 <p class="b" id="viejo" hidden><strong>Tienen respuestas de la versión anterior guardadas en este aparato.</strong> <button id="cv" type="button">Copiar esas respuestas</button></p>
 <div class="lin"><a class="bt fu gr" href="#fondos">Elegir un fondo</a><button class="gr" id="oir">Escuchar la guía</button></div></section>
 <section class="f" id="fondos"><h2>Elijan un fondo</h2><div id="ls"></div><p class="b">Relevado el 19 de diciembre de 2026. Montos, fechas y condiciones pueden cambiar: antes de presentarse, lean las bases.</p></section>
+<section class="f" id="fechas"><h2>Fechas</h2><p class="b">Cuándo abre y cierra cada fondo. Súmenlas a su calendario: se actualizan solas cuando agregamos fondos.</p>
+<div class="lin"><a class="bt fu" href="{CAL.GOOGLE}" target="_blank" rel="noopener">Sumar a mi Google Calendar</a><a class="bt" href="webcal://{CAL.ICS.split('://')[1]}">Sumar a otro calendario (iPhone)</a></div>
+<div id="cal" class="cal"></div><p class="b"><strong>Reciben todo el año:</strong> <span id="siempre"></span>.</p><p class="b"><strong>Todavía sin fecha nueva:</strong> <span id="sinf"></span>. Las avisamos cuando abran.</p></section>
 <section class="f" id="faltan"><h2>Lo que más falta</h2><p class="b">Cada dato se escribe una sola vez y sirve para todos los fondos que lo piden. Empiecen por estos.</p><p class="b como"></p><div class="qn"><label for="qn1">¿Quién contesta? (opcional)</label><input id="qn1" class="quien" type="text" maxlength="60"></div><ul class="faltan" id="fl"></ul><p class="b"><strong>No escriban</strong> números de DNI, CUIT o CBU, ni diagnósticos o datos de salud.</p></section>
 <section class="f"><h2>La guía, paso a paso</h2><div id="deck" role="region" aria-label="Guía con voz"><div class="dia"><div><h3 id="dt"></h3><p class="s" id="ds"></p><ul id="dp"></ul><a class="bt" id="irs" style="margin-top:1rem" href="#fondos"></a></div><img id="di" alt=""></div><div id="sub"><span id="subt"></span></div><div id="barra"><i id="bi"></i></div>
 <div class="ctl"><button class="fu" id="play">Escuchar</button><button id="ant">Anterior</button><button id="sig">Siguiente</button><button id="cc">Ocultar subtítulos</button><select id="vel" aria-label="Velocidad de la voz" style="width:auto;min-height:44px"><option value=".8">Más lento</option><option value="1" selected>Velocidad normal</option><option value="1.25">Más rápido</option></select><span id="num"></span></div></div>
@@ -174,5 +184,5 @@ h=f'''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="vie
 </div></main><footer class="f"><a href="../">Anómala Escénica Sur</a></footer>
 <script type="application/json" id="dib">{J({k:b64(k) for k in ('smile','together','glass','shapes')})}</script><script>{js}</script></body></html>'''
 h=re.sub(r'\{\{([\w.\-]+woff2)\}\}',lambda x:"data:font/woff2;base64,"+base64.b64encode(open(d+'/src/'+x[1],'rb').read()).decode(),h)
-import hashlib;V=hashlib.sha256(h.encode()).hexdigest()[:10];h=h.replace('@@VER@@',V);open(d+'/../fondos/version.txt','w').write(V)
+import hashlib;V=hashlib.sha256(h.encode()).hexdigest()[:10];h=h.replace('@@VER@@',V);open(d+'/../fondos/version.txt','w').write(V);open(d+'/../fondos/calendario.ics','w',newline='').write(CAL.ics(CAL.eventos()))
 open(d+'/../fondos/index.html','w').write(h);print('fondos',len(h)//1024,'KB')
