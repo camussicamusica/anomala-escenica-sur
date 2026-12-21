@@ -192,17 +192,18 @@ b64=lambda n:"data:image/png;base64,"+base64.b64encode(open(d+'/src/'+n+'.png','
 J=lambda o:json.dumps(o,ensure_ascii=False).replace('</','<\\/')
 for k,v in (('__G__',G),('__D__',DP),('__F__',F),('__C__',C),('__PE__',CAL.periodos())): js=js.replace(k,J(v))
 h=f'''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Anómala: fondos</title><style>{css}</style></head><body>
-<nav class="top" aria-label="Secciones"><div class="f"><a href="#fondos">Fondos</a><a href="#fechas">Fechas</a><a href="#faltan">Qué falta</a><a href="#guia">Guía</a><a href="../">Ver la página</a></div></nav>
+<nav class="top" aria-label="Secciones"><div class="f"><a href="#fechas">Calendario</a><a href="#fondos">Fondos</a><a href="#faltan">Qué falta</a><a href="#guia">Guía</a><a href="../">Ver la página</a></div></nav>
 <main>
 <div id="uno" class="f" hidden><a class="bt" href="#fondos">Volver a los fondos</a><h1 id="u1" tabindex="-1" style="margin-top:1.1rem;outline:0"></h1><div class="dos" id="u2"></div><a class="arr" href="#fondos">Volver a los fondos</a></div>
 <div id="todo">
-<section class="f ini" id="guia"><h1>Fondos para Anómala</h1><p class="b">Elijan un fondo. Van a ver qué pide y, al lado, lo que ya tenemos escrito y lo que falta.</p>
+<section class="f ini" id="guia"><h1>Fondos para Anómala</h1><p class="b">Arriba, cuándo abre cada fondo. Abajo, los fondos: elijan uno para ver qué pide.</p>
 <p class="b" id="viejo" hidden><strong>Tienen respuestas de la versión anterior guardadas en este aparato.</strong> <button id="cv" type="button">Copiar esas respuestas</button></p>
-<div class="lin"><a class="bt fu gr" href="#fondos">Elegir un fondo</a><button class="gr" id="oir">Escuchar la guía</button></div></section>
+<div class="lin"><a class="bt fu gr" href="#fondos">Ver los fondos</a><button class="gr" id="oir">Escuchar la guía</button></div></section>
+<section class="f" id="fechas"><h2>Calendario</h2><p class="b">Cada fondo tiene su color. Toquen un día con rayitas y los lleva a ese fondo.</p>
+
+<div id="cal" class="cal"></div><p class="b" style="margin-top:1.6rem">¿Lo quieren también en su propio calendario? Se actualiza solo.</p><div class="lin"><a class="bt fu" href="{CAL.GOOGLE}" target="_blank" rel="noopener">Sumar a mi Google Calendar</a><a class="bt" href="webcal://{CAL.ICS.split('://')[1]}">Sumar a otro calendario (iPhone)</a></div><p class="b"><strong>Reciben todo el año:</strong> <span id="siempre"></span>.</p><p class="b"><strong>Todavía sin fecha nueva:</strong> <span id="sinf"></span>. Las avisamos cuando abran.</p></section>
 <section class="f" id="fondos"><h2>Elijan un fondo</h2><div id="ls"></div><p class="b">Relevado el 19 de diciembre de 2026. Montos, fechas y condiciones pueden cambiar: antes de presentarse, lean las bases.</p></section>
-<section class="f" id="fechas"><h2>Fechas</h2><p class="b">El calendario de los fondos. Cada fondo tiene su color. Toquen un día con rayitas de color y los lleva a ese fondo. Si además lo quieren en su propio calendario, súmenlo con estos botones: se actualiza solo.</p>
-<div class="lin"><a class="bt fu" href="{CAL.GOOGLE}" target="_blank" rel="noopener">Sumar a mi Google Calendar</a><a class="bt" href="webcal://{CAL.ICS.split('://')[1]}">Sumar a otro calendario (iPhone)</a></div>
-<div id="cal" class="cal"></div><p class="b"><strong>Reciben todo el año:</strong> <span id="siempre"></span>.</p><p class="b"><strong>Todavía sin fecha nueva:</strong> <span id="sinf"></span>. Las avisamos cuando abran.</p></section>
+
 <section class="f" id="faltan"><h2>Lo que más falta</h2><p class="b">Cada dato se escribe una sola vez y sirve para todos los fondos que lo piden. Empiecen por estos.</p><p class="b como"></p><div class="qn"><label for="qn1">¿Quién contesta? (opcional)</label><input id="qn1" class="quien" type="text" maxlength="60"></div><ul class="faltan" id="fl"></ul><p class="b"><strong>No escriban</strong> números de DNI, CUIT o CBU, ni diagnósticos o datos de salud.</p></section>
 <section class="f"><h2>La guía, paso a paso</h2><div id="deck" role="region" aria-label="Guía con voz"><div class="dia"><div><h3 id="dt"></h3><p class="s" id="ds"></p><ul id="dp"></ul><a class="bt" id="irs" style="margin-top:1rem" href="#fondos"></a></div><img id="di" alt=""></div><div id="sub"><span id="subt"></span></div><div id="barra"><i id="bi"></i></div>
 <div class="ctl"><button class="fu" id="play">Escuchar</button><button id="ant">Anterior</button><button id="sig">Siguiente</button><button id="cc">Ocultar subtítulos</button><select id="vel" aria-label="Velocidad de la voz" style="width:auto;min-height:44px"><option value=".8">Más lento</option><option value="1" selected>Velocidad normal</option><option value="1.25">Más rápido</option></select><span id="num"></span></div></div>
