@@ -10,77 +10,126 @@ X-WR-CALDESC:Fechas de los fondos para Anómala Escénica Sur. https://ca
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:awesome-recibe-pedidos-2027-01-01@anomala-fondos
-DTSTAMP:20261221T171208Z
+UID:awesome-abre-2027-01-01@anomala-fondos
+DTSTAMP:20261221T171716Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270111
 RRULE:FREQ=MONTHLY;COUNT=12
-SUMMARY:Awesome Disability: recibe pedidos
-DESCRIPTION:Del 1 al 10 de cada mes.\nQué pide y qué falta: https://cam
- ussicamusica.github.io/anomala-escenica-sur/fondos/#awesome
+SUMMARY:Anómala · Awesome Disability: se puede enviar el pedido
+DESCRIPTION:QUÉ HACER\nDel 1 al 10 de este mes se puede mandar el pedido
+  a Awesome Disability. Se envía acá: https://www.awesomefoundation.org/
+ es/submissions/new?chapter=disability. Antes\, completen en la página de
+  fondos lo que falta y avísenle a Sofi para armar el texto final.\n\nQU
+ É ES ESTE FONDO\nDa plata para un proyecto liderado por personas con dis
+ capacidad que beneficie a otras personas con discapacidad.\nCuánto da: U
+ SD 1.000\nQuién puede pedirlo: No aclara si acepta grupos sin personerí
+ a. Conviene que firme una persona.\n\nPágina oficial: https://www.awesom
+ efoundation.org/en/chapters/disability\nQué pide y qué nos falta: https
+ ://camussicamusica.github.io/anomala-escenica-sur/fondos/#awesome
 URL:https://camussicamusica.github.io/anomala-escenica-sur/fondos/#awesom
  e
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:mecenazgo-empezar-a-mirar-si-abrió-2027-01-01@anomala-fondos
-DTSTAMP:20261221T171208Z
+UID:mecenazgo-mirar-2027-01-01@anomala-fondos
+DTSTAMP:20261221T171716Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
-SUMMARY:Mecenazgo\, como persona: empezar a mirar si abrió
-DESCRIPTION:La última edición fue del 26 de febrero al 31 de marzo de 2
- 026. Todavía no hay fecha nueva. La fecha nueva no está confirmada.\nQu
- é pide y qué falta: https://camussicamusica.github.io/anomala-escenica-
- sur/fondos/#mecenazgo
+SUMMARY:Anómala · Mecenazgo\, como persona: fijarse si abrió la convoc
+ atoria
+DESCRIPTION:QUÉ HACER\nTodavía no sabemos cuándo abre Mecenazgo\, como
+  persona este año. Entren a su página oficial (https://buenosaires.gob.
+ ar/cultura/impulso-cultural/mecenazgo/como-participo) y fíjense si ya pu
+ blicaron las fechas. Si abrió\, avísenle a Sofi para cargarlas. Dato an
+ terior: La última edición fue del 26 de febrero al 31 de marzo de 2026.
+  Todavía no hay fecha nueva.\n\nQUÉ ES ESTE FONDO\nLa Ciudad de Buenos 
+ Aires aprueba el proyecto\, y después una empresa pone la plata.\nCuánt
+ o da: Hasta $25.000.000\nQuién puede pedirlo: Una persona del grupo. No 
+ hace falta vivir en la Ciudad\, pero el proyecto se hace ahí.\n\nPágina
+  oficial: https://buenosaires.gob.ar/cultura/impulso-cultural/mecenazgo/c
+ omo-participo\nQué pide y qué nos falta: https://camussicamusica.github
+ .io/anomala-escenica-sur/fondos/#mecenazgo
 URL:https://camussicamusica.github.io/anomala-escenica-sur/fondos/#mecena
  zgo
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:claus-falta-una-semana-2027-01-04@anomala-fondos
-DTSTAMP:20261221T171208Z
+UID:claus-semana-2027-01-04@anomala-fondos
+DTSTAMP:20261221T171716Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
-SUMMARY:Prince Claus Seed Award: falta una semana
-DESCRIPTION:Cierra el 11 de enero de 2027 a las 13:00 de Argentina\, o an
- tes si llega a 2.000 postulaciones.\nQué pide y qué falta: https://camu
- ssicamusica.github.io/anomala-escenica-sur/fondos/#claus
+SUMMARY:Anómala · Prince Claus Seed Award: cierra en una semana
+DESCRIPTION:QUÉ HACER\nPrince Claus Seed Award recibe pedidos hasta el 1
+ 1 de enero de 2027 a las 13:00 de Argentina. Si quieren presentarse\, est
+ a semana revisen que esté todo y avísenle a Sofi. Cierra el 11 de enero
+  de 2027 a las 13:00 de Argentina\, o antes si llega a 2.000 postulacione
+ s.\n\nQUÉ ES ESTE FONDO\nEs un premio para artistas que trabajan temas s
+ ociales. La plata se usa libremente.\nCuánto da: €5.000\nQuién puede 
+ pedirlo: Una sola persona\, en sus primeros 5 años de carrera. No acepta
+  grupos.\n\nPágina oficial: https://princeclausfund.nl/awards-and-progra
+ mmes/seed-award/2027-call-for-applications\nQué pide y qué nos falta: h
+ ttps://camussicamusica.github.io/anomala-escenica-sur/fondos/#claus
 URL:https://camussicamusica.github.io/anomala-escenica-sur/fondos/#claus
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:claus-último-día-2027-01-11@anomala-fondos
-DTSTAMP:20261221T171208Z
+UID:claus-cierre-2027-01-11@anomala-fondos
+DTSTAMP:20261221T171716Z
 DTSTART:20270111T160000Z
 DURATION:PT30M
-SUMMARY:Prince Claus Seed Award: último día (13:00 de Argentina)
-DESCRIPTION:Cierra el 11 de enero de 2027 a las 13:00 de Argentina\, o an
- tes si llega a 2.000 postulaciones.\nQué pide y qué falta: https://camu
- ssicamusica.github.io/anomala-escenica-sur/fondos/#claus
+SUMMARY:Anómala · Prince Claus Seed Award: último día para enviar (ha
+ sta las 13:00)
+DESCRIPTION:QUÉ HACER\nHoy es el último día para mandar el pedido a Pr
+ ince Claus Seed Award: hasta las 13:00 de Argentina. Se envía acá: http
+ s://princeclausfund.nl/awards-and-programmes/seed-award/2027-call-for-app
+ lications.\n\nQUÉ ES ESTE FONDO\nEs un premio para artistas que trabajan
+  temas sociales. La plata se usa libremente.\nCuánto da: €5.000\nQuié
+ n puede pedirlo: Una sola persona\, en sus primeros 5 años de carrera. N
+ o acepta grupos.\n\nPágina oficial: https://princeclausfund.nl/awards-an
+ d-programmes/seed-award/2027-call-for-applications\nQué pide y qué nos 
+ falta: https://camussicamusica.github.io/anomala-escenica-sur/fondos/#cla
+ us
 URL:https://camussicamusica.github.io/anomala-escenica-sur/fondos/#claus
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:int-empezar-a-mirar-si-abrió-2027-03-01@anomala-fondos
-DTSTAMP:20261221T171208Z
+UID:int-mirar-2027-03-01@anomala-fondos
+DTSTAMP:20261221T171716Z
 DTSTART;VALUE=DATE:20270301
 DTEND;VALUE=DATE:20270302
-SUMMARY:Instituto Nacional del Teatro: empezar a mirar si abrió
-DESCRIPTION:Cerró el 30 de noviembre de 2026. El reglamento preveía de 
- abril a noviembre. La fecha nueva no está confirmada.\nQué pide y qué 
- falta: https://camussicamusica.github.io/anomala-escenica-sur/fondos/#int
+SUMMARY:Anómala · Instituto Nacional del Teatro: fijarse si abrió la c
+ onvocatoria
+DESCRIPTION:QUÉ HACER\nTodavía no sabemos cuándo abre Instituto Nacion
+ al del Teatro este año. Entren a su página oficial (https://inteatro.ar
+ /convocatorias/) y fíjense si ya publicaron las fechas. Si abrió\, aví
+ senle a Sofi para cargarlas. Dato anterior: Cerró el 30 de noviembre de 
+ 2026. El reglamento preveía de abril a noviembre.\n\nQUÉ ES ESTE FONDO\
+ nAyuda a producir y estrenar una obra. Cubre hasta el 75% del costo.\nCu
+ ánto da: Hasta $2.000.000\nQuién puede pedirlo: Grupos de todo el país
+ \, con una persona responsable. Como «espectáculo concertado» no pide 
+ antigüedad.\n\nPágina oficial: https://inteatro.ar/convocatorias/\nQué
+  pide y qué nos falta: https://camussicamusica.github.io/anomala-escenic
+ a-sur/fondos/#int
 URL:https://camussicamusica.github.io/anomala-escenica-sur/fondos/#int
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:iberescena-empezar-a-mirar-si-abrió-2027-04-01@anomala-fondos
-DTSTAMP:20261221T171208Z
+UID:iberescena-mirar-2027-04-01@anomala-fondos
+DTSTAMP:20261221T171716Z
 DTSTART;VALUE=DATE:20270401
 DTEND;VALUE=DATE:20270402
-SUMMARY:Iberescena\, Coproducción: empezar a mirar si abrió
-DESCRIPTION:La última edición fue del 26 de mayo al 23 de julio de 2026
- . La fecha nueva no está confirmada.\nQué pide y qué falta: https://ca
- mussicamusica.github.io/anomala-escenica-sur/fondos/#iberescena
+SUMMARY:Anómala · Iberescena\, Coproducción: fijarse si abrió la conv
+ ocatoria
+DESCRIPTION:QUÉ HACER\nTodavía no sabemos cuándo abre Iberescena\, Cop
+ roducción este año. Entren a su página oficial (https://iberescena.org
+ /AyudasCoproduccion) y fíjense si ya publicaron las fechas. Si abrió\, 
+ avísenle a Sofi para cargarlas. Dato anterior: La última edición fue d
+ el 26 de mayo al 23 de julio de 2026.\n\nQUÉ ES ESTE FONDO\nDa plata par
+ a crear una obra entre grupos de distintos países de Iberoamérica.\nCu
+ ánto da: Hasta €15.000\nQuién puede pedirlo: Acepta grupos y compañ
+ ías.\n\nPágina oficial: https://iberescena.org/AyudasCoproduccion\nQué
+  pide y qué nos falta: https://camussicamusica.github.io/anomala-escenic
+ a-sur/fondos/#iberescena
 URL:https://camussicamusica.github.io/anomala-escenica-sur/fondos/#iberes
  cena
 TRANSP:TRANSPARENT
