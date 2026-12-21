@@ -25,7 +25,7 @@ details.tr{margin-top:.8rem}details.tr p{margin:.7rem 0;max-width:68ch}details.t
 small{display:block;font-size:.95rem;color:#4a4558;margin:.1rem 0 .35rem}input,textarea{width:100%;font:inherit;color:inherit;padding:.6rem .7rem;background:#fff;border:1px solid #6f6a7c;border-radius:0}textarea{min-height:88px;resize:vertical;field-sizing:content}label{font-weight:700;display:block}.qn{max-width:22rem;margin-top:1rem}.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:1rem;margin-top:1.4rem}.mes{border:2px solid var(--t);background:var(--p);padding:1rem 1.2rem}.mes ul{list-style:none;padding:0;margin:.6rem 0 0}.mes li{margin:.55rem 0;line-height:1.35}.mes b{display:block;font-size:.95rem}
 .cas{margin-top:.6rem}.dic{display:flex;gap:.6rem;align-items:flex-start}.dic textarea,.dic input{flex:1;min-width:0}.dic input{min-height:52px}.mic{flex:none;width:52px;height:52px;padding:0;display:grid;place-items:center;border-radius:50%}.mic.on{background:#a3262a;color:#fff;border-color:#a3262a;animation:late 1.4s infinite}@keyframes late{50%{box-shadow:0 0 0 7px #a3262a44}}@media(prefers-reduced-motion:reduce){.mic.on{animation:none;box-shadow:0 0 0 5px #a3262a44}}.cas .ok{font-weight:400;margin-top:.5rem}.cas .ok:empty{display:none}.cas .ya3{border-left:4px solid var(--t);padding-left:.7rem;margin:0 0 .6rem}.cas .lin{margin-top:.6rem}
 select{font:inherit;color:inherit;padding:.6rem .7rem;background:#fff;border:1px solid #6f6a7c;border-radius:0}
-.lin{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin-top:1.2rem}footer{padding:3rem 0}
+.lin{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin-top:1.2rem}footer{padding:3rem 0}footer a{display:inline-flex;align-items:center;min-height:44px}@media(max-width:480px){.top a:last-child{display:none}}
 body{overflow-wrap:break-word}select,input,textarea,button{max-width:100%}h3,label,summary b{overflow-wrap:anywhere;min-width:0}
 .bt{display:inline-flex;align-items:center;text-decoration:none}a.bt:hover{background:#fff}a.fu:hover{background:#000}.gr{min-height:56px;font-size:1.1rem;padding:.6rem 1.5rem}
 .ini{padding-top:clamp(1.6rem,4vw,3rem)}.ini .lin{margin-top:1.1rem}
@@ -33,7 +33,7 @@ body{overflow-wrap:break-word}select,input,textarea,button{max-width:100%}h3,lab
 .ob{font:700 .9rem DM,sans-serif;background:var(--t);color:#e6e4dc;padding:.15em .5em;margin-left:.5em}
 details.tr summary{text-decoration:underline;text-underline-offset:.2em}
 @media(max-width:47.5em){.dia{grid-template-columns:minmax(0,1fr);gap:.6rem;min-height:330px;align-content:center;padding:1.3rem}.dia img{height:70px;width:auto;max-width:50%;order:-1}#sub{min-height:7.4rem}.ctl #num{margin-left:0}.k .r{margin-left:0}
-.top{position:static}.top .f{flex-wrap:wrap;overflow:visible}.top a{min-height:44px;text-decoration:underline}.top a:last-child{margin-left:0}html{scroll-padding-top:12px}
+.top{position:static}.top .f{flex-wrap:wrap;overflow:visible;gap:0 .95rem}.top a{min-height:44px;text-decoration:underline}.top a:last-child{margin-left:0}html{scroll-padding-top:12px}
 }
 .lis{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:1rem;margin-top:1rem}
 .lis a{display:flex;flex-direction:column;gap:.4rem;height:100%;background:var(--p);border:2px solid var(--t);padding:1.1rem 1.2rem;text-decoration:none}.lis a:hover{background:#fff}.lis b{font:700 1.2rem/1.2 Plex,monospace;color:var(--t);overflow-wrap:anywhere}.lis .m{font-weight:700}
@@ -181,7 +181,7 @@ h=f'''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="vie
 <audio id="au" preload="auto"></audio><p id="err" class="b" role="alert" hidden>No se pudo reproducir la voz. Pueden leer el texto completo acá abajo.</p>
 <details class="tr"><summary>Leer la guía completa</summary><div id="tra"></div></details></section>
 <section class="f"><div class="av"><strong>Estos textos son un comienzo. Ustedes los pueden hacer mucho mejor.</strong><p>Los escribió una inteligencia artificial a partir del PDF de la compañía. No estuvo en los ensayos ni conoce a las personas. Cambien todo lo que no suene a ustedes.</p></div></section>
-</div></main><footer class="f"><a href="../">Anómala Escénica Sur</a></footer>
+</div></main><footer class="f"><a href="../">Ver la página de Anómala Escénica Sur</a></footer>
 <script type="application/json" id="dib">{J({k:b64(k) for k in ('smile','together','glass','shapes')})}</script><script>{js}</script></body></html>'''
 h=re.sub(r'\{\{([\w.\-]+woff2)\}\}',lambda x:"data:font/woff2;base64,"+base64.b64encode(open(d+'/src/'+x[1],'rb').read()).decode(),h)
 import hashlib;V=hashlib.sha256(h.encode()).hexdigest()[:10];h=h.replace('@@VER@@',V);open(d+'/../fondos/version.txt','w').write(V);open(d+'/../fondos/calendario.ics','w',newline='').write(CAL.ics(CAL.eventos()))
